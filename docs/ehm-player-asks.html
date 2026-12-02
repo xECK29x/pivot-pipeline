@@ -148,18 +148,7 @@ A small tie-break of at most ±4.
 </li><li>
 <strong>A compression above 8,750:</strong> the part of the score above 8,750 is cut to (0.75 − 0.0225 × Loyalty) of itself. He keeps about 73 % of it at Loyalty 1 and 30 % at Loyalty 20. <strong>Higher Loyalty means a smaller top-end ask.</strong>
 </li><li>
-<strong>A cut on asks over 750,000,</strong> when the asking club holds his rights (our reading) and he is not a key player. Whether he counts as key depends on the manager's estimate of his ability against the club's level: exact for a well-known player under a good judge, otherwise partly guesswork that changes from session to session.
-<ul><li>
-up to age 26 the ask is cut by 2.9–10.5 %, more with higher Loyalty;
-</li><li>
-then a player up to 26 with current ability under 170 keeps only 25 % of any ask over 6,000,000;
-</li><li>
-over 26 the cut is 0.8–7.2 %, again more with higher Loyalty;
-</li><li>
-then a second Loyalty cut by squad status: none at status 2, up to 10–20 % at status 3, and up to half at status 4–7 (at Loyalty 20);
-</li><li>
-and the ask is capped at 1.1× his current contract's annual wage.
-</li></ul>
+<strong>The 750,000 cut</strong> (explained below): a discount on a well-paid, non-key player's ask from the club that holds his rights, bigger for loyal players and depth roles.
 </li><li>
 <strong>At his own club,</strong> every player's ask is cut by Loyalty ÷ 300 (Loyalty ÷ 600 for a key player).
 </li><li>
@@ -170,6 +159,42 @@ and the ask is capped at 1.1× his current contract's annual wage.
 <strong>A star forward's raise:</strong> with Ambition 11 or more, Loyalty 5 or less and a high reputation, his ask is raised 1.05–1.2×.
 </li><li>
 <strong>The league's maximum</strong> is applied last and wins over the league's minimum.
+</li></ul>
+<h3 id="s-the-750-000-cut-explained">The 750,000 cut, explained</h3>
+<p><strong>What it is:</strong> a discount the game applies to a player's wage ask when the club asking is the one that <strong>already holds his rights</strong> (our reading), typically his own club pricing a new deal. It only touches players who are <strong>not key players</strong> and whose ask is <strong>over 750,000</strong>. In effect, a depth player on decent money asks his own club for less than he would ask anyone else, and more so the more loyal he is.</p>
+<p><strong>When it applies</strong> (all four must hold):</p>
+<ul><li>
+the asking club holds his rights (our reading);
+</li><li>
+his ask is over 750,000;
+</li><li>
+he is not a key player (squad status 1) in the manager's estimate of his ability against the club's level;
+</li><li>
+a further check on the club and date passes.
+</li></ul>
+<p><strong>What it does, in order:</strong></p>
+<ol><li>
+<strong>An age-based Loyalty cut:</strong>
+<ul><li>
+up to age 26: 2.9 % off at Loyalty 1, rising to 10.5 % off at Loyalty 20; then, for a player with current ability under 170, any part of the ask above 6,000,000 keeps only a quarter;
+</li><li>
+over 26: 0.8 % off at Loyalty 1, rising to 7.1 % off at Loyalty 20.
+</li></ul>
+</li><li>
+<strong>A role-based Loyalty cut:</strong>
+<div class="tw"><table><thead><tr><th>his squad status</th><th>cut</th></tr></thead><tbody><tr><td>2</td><td>none</td></tr><tr><td>3</td><td>11 % at Loyalty 1, up to 30 % at Loyalty 20</td></tr><tr><td>4 to 7</td><td>12 % at Loyalty 1, up to 50 % at Loyalty 20</td></tr></tbody></table></div>
+</li><li>
+<strong>A raise cap:</strong> the result is capped at 1.1× his current contract's annual wage.
+</li></ol>
+<p><strong>An example</strong> (arithmetic on the rules): a 28-year-old with Loyalty 10, squad status 4, asking 2,000,000, on a current wage of 1,500,000.</p>
+<ul><li>
+The age cut takes 3.8 %, giving about 1,924,000.
+</li><li>
+The role cut takes 30 %, giving about 1,347,000.
+</li><li>
+The raise cap (1,650,000) does not bite.
+</li><li>
+So his ask to his own club is about <strong>1,350,000</strong>, a third below his 2,000,000.
 </li></ul>
 <p><strong>So a top player can fall short of his position's maximum.</strong> The curve only reaches it at a score of 10,000, and the soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M, unless his current contract or the club's own wage figure lifts it. That is arithmetic on the game's rules, not a measured ask.</p>
 <h2 id="s-5-the-contract-demand">5. The contract demand</h2>
