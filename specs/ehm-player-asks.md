@@ -37,14 +37,24 @@ The game prices a player's wage ask like this:
 
 > ask = minimum full-time wage + (position maximum − minimum full-time wage) × (reputation score ÷ 10,000) ^ wage spread
 
-- **The minimum full-time wage, the three position maximums (forward, defence, goalie) and the wage spread** all come
-  from the club's finance settings in the database.
+- **The minimum full-time wage, the three position maximums (forward, defence, goalie) and the wage spread** come
+  from a club's finance settings in the database.
+- **Whose settings set the scale:** usually the club asking. But an ambitious or established player asked by a lesser
+  club in another league asks at **his own league's scale**. The asking club's settings are used when he is already
+  there, when his own club is no more reputable or is in the same league, when he has Ambition under 15 and is modest,
+  young or little known, or when he is a free agent long out of work with a low reputation.
 - **His natural position** (the one rated 20) picks the maximum: centre or wing → forward, defence → defence, goal →
   goalie.
 - **Which finance settings a club uses:** the first set listed for its league; otherwise a nation-wide set for that
   league's nation; otherwise one for the club's own nation; otherwise the first set in the table.
-- **A foreign player's ask** is multiplied by the finance settings' foreign-player boost. **Not known:** exactly who
-  counts as foreign.
+- **A foreign player's ask** is multiplied by the finance settings' foreign-player boost. He counts as foreign when
+  neither of his nationalities is the club's nation. Some groups count as one: Canada and the USA; England, Scotland,
+  Wales, Northern Ireland and Ireland; Australia and New Zealand; Belarus at a Russian club; Hong Kong and Macau at a
+  Chinese club.
+- **Some players skip the curve altogether:** a player at an Amateur club asks 0, and a player in a league with an
+  upper age limit, the CHL, US college or Canadian university hockey asks a flat 1,500.
+- **After the curve:** a free agent's ask falls, down to a quarter, the longer he is out of work; it is cut to 0.9×
+  when his age minus a quarter of his Ambition is over 35; and to 0.65× for a player under 19 at an affiliate.
 - **An example from the database we tested** (its NHL settings): minimum full-time wage 175,000; maximums 21.0M,
   18.9M and 17.85M (forward, defence, goalie); spread 3.2.
 
@@ -73,7 +83,7 @@ All three use fixed values in the game, not league settings.
   raised 1.05× if his Loyalty is under 6, or 1.025× if it is 6 or more.
 - **A compression above 8,750:** the part of the score above 8,750 is cut to (0.75 − 0.0225 × Loyalty) of itself. He
   keeps about 73 % of it at Loyalty 1 and 30 % at Loyalty 20. **Higher Loyalty means a smaller top-end ask.**
-- **A cut on asks over 750,000:**
+- **A cut on asks over 750,000,** when the asking club holds his rights (our reading) and he is not a key player:
   - up to age 26 the ask is cut by 2.9–10.5 %, more with higher Loyalty;
   - then a player up to 26 with current ability under 170 keeps only 25 % of any ask over 6,000,000;
   - over 26 the cut is 0.8–7.2 %, again more with higher Loyalty.
