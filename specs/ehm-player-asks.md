@@ -159,10 +159,11 @@ is. Zero or less is a refusal, 3.15 is neutral and 3.5 is keen.
 | case | starting willingness |
 |---|---|
 | a renewal | 3.5 |
-| a move while under contract | 2.75 × (1.1 − 0.002 × days left on his deal) |
+| a move while under contract | 2.75; for some contracts it also falls with the days left on his deal, × (1.1 − 0.002 × days left) |
 | a free agent | high: 2.75 (or 3.5) plus at least 12, more the longer he has been without a club |
 
-- **A long deal makes a move unlikely.** The time factor reaches 0 at about 550 days left.
+- **For some contracts, a long deal makes a move unlikely:** the time factor reaches 0 at about 550 days left.
+  **Not known:** which contracts. For the rest, the days left on his deal play no part.
 - **A free agent is keen.**
 
 ### 6.3 At a renewal
@@ -187,8 +188,8 @@ is. Zero or less is a refusal, 3.15 is neutral and 3.5 is keen.
 9. **The reputation gap:** **a club far below his reputation drives it to zero, a refusal.**
 10. **Nation and continent** changes adjust it.
 
-**Most 35,000,000 refusals come from moves under contract**, where willingness depends mostly on the time left on his
-deal, the role offered and the club's appeal.
+**Most 35,000,000 refusals come from moves under contract**, where willingness depends mostly on the role offered and the club's
+appeal against his current club's, and, for some contracts, on the time left on his deal.
 
 **Not known:** a few inputs inside willingness, among them how the manager is scored and the language check.
 
@@ -240,7 +241,7 @@ deal, the role offered and the club's appeal.
 
 **Why does a player ask for 35,000,000?** It is the game's refusal ask: he will not negotiate. It happens when his
 willingness is very low (section 6), when he is 39 or older and asks big money, or when he is offered a minor role for
-big money. Willingness is lowest for a player who has a long deal left, is offered a minor role, arrived at his club
+big money. Willingness is lowest for a player who has a long deal left (on some contracts), is offered a minor role, arrived at his club
 recently, is looking at a club far below his reputation, or, if he is loyal, would be joining his club's rival.
 
 **Why does a top player not reach his position's maximum wage?** The curve reaches the maximum only at a reputation
