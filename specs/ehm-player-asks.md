@@ -84,8 +84,9 @@ All of these use fixed values in the game, not league settings.
   raised 1.05× if his Loyalty is under 6, or 1.025× if it is 6 or more.
 - **A compression above 8,750:** the part of the score above 8,750 is cut to (0.75 − 0.0225 × Loyalty) of itself. He
   keeps about 73 % of it at Loyalty 1 and 30 % at Loyalty 20. **Higher Loyalty means a smaller top-end ask.**
-- **The 750,000 cut** (explained below): a discount on a well-paid, non-key player's ask from the club that holds
-  his rights, bigger for loyal players and depth roles.
+- **The 750,000 cut** (explained below): a discount on a well-paid, non-key player's wage ask from the club that
+  holds his rights, bigger for loyal players and depth roles; a contracted player still never asks below his current
+  wage.
 - **At his own club,** every player's ask is cut by Loyalty ÷ 300 (Loyalty ÷ 600 for a key player).
 - **The soft cap, the largest squeeze:** above 11,500,000 for a forward (10,000,000 for other positions), only 20 % of
   the excess is kept.
@@ -97,10 +98,10 @@ All of these use fixed values in the game, not league settings.
 
 ### The 750,000 cut, explained
 
-**What it is:** a discount the game applies to a player's wage ask when the club asking is the one that **already
-holds his rights** (our reading), typically his own club pricing a new deal. It only touches players who are **not
-key players** and whose ask is **over 750,000**. In effect, a depth player on decent money asks his own club for
-less than he would ask anyone else, and more so the more loyal he is.
+**What it is:** a discount the game applies to a player's **wage ask** when the club asking already **holds his
+rights** (our reading), typically his own club. It only touches players who are **not key players** and whose ask is
+**over 750,000**. This is a step in pricing the wage ask. What he demands in a negotiation starts from that ask and is
+built afterwards (section 5), so this is not his final negotiation figure.
 
 **When it applies** (all four must hold):
 - the asking club holds his rights (our reading);
@@ -108,27 +109,28 @@ less than he would ask anyone else, and more so the more loyal he is.
 - he is not a key player (squad status 1) in the manager's estimate of his ability against the club's level;
 - a further check on the club and date passes.
 
-**What it does, in order:**
-1. **An age-based Loyalty cut:**
-   - up to age 26: 2.9 % off at Loyalty 1, rising to 10.5 % off at Loyalty 20; then, for a player with current
-     ability under 170, any part of the ask above 6,000,000 keeps only a quarter;
-   - over 26: 0.8 % off at Loyalty 1, rising to 7.1 % off at Loyalty 20.
-2. **A role-based Loyalty cut:**
+**How big it is.** Two Loyalty cuts multiply: one by age, one by his role. Together:
 
-   | his squad status | cut |
-   |---|---|
-   | 2 | none |
-   | 3 | 11 % at Loyalty 1, up to 30 % at Loyalty 20 |
-   | 4 to 7 | 12 % at Loyalty 1, up to 50 % at Loyalty 20 |
+| his squad status | over 26, Loyalty 1 → 20 | up to 26, Loyalty 1 → 20 |
+|---|---|---|
+| 1 (key player) | no cut | no cut |
+| 2 | 0.8 % → 7.2 % off | 2.9 % → 10.5 % off |
+| 3 | 11.7 % → 35.0 % off | 13.6 % → 37.3 % off |
+| 4 to 7 | 12.7 % → 53.6 % off | 14.5 % → 55.3 % off |
 
-3. **A raise cap:** the result is capped at 1.1× his current contract's annual wage.
+- **Up to 26, with current ability under 170,** any part of the ask above 6,000,000 also keeps only a quarter.
+- **The result is capped** at 1.1× his current contract's annual wage.
+
+**But a player under contract never ends below his current wage.** Later in the same pricing, his ask is floored at
+his current annual wage (from 34, slightly below it, by Loyalty). So where the cut runs, **a contracted player's wage
+ask ends between his current wage and 1.1× it.** The cut bites fully only for a player with no current contract.
 
 **An example** (arithmetic on the rules): a 28-year-old with Loyalty 10, squad status 4, asking 2,000,000, on a
 current wage of 1,500,000.
-- The age cut takes 3.8 %, giving about 1,924,000.
-- The role cut takes 30 %, giving about 1,347,000.
-- The raise cap (1,650,000) does not bite.
-- So his ask to his own club is about **1,350,000**, a third below his 2,000,000.
+- The two cuts together take about 33 %, giving about 1,350,000.
+- The 1.1× cap (1,650,000) does not bite.
+- **The floor then lifts it back to his current wage, 1,500,000.**
+- So the cut holds his ask at his current wage, where without it he would have asked 2,000,000.
 
 **So a top player can fall short of his position's maximum.** The curve only reaches it at a score of 10,000, and the
 soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M, unless
