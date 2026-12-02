@@ -82,7 +82,7 @@ td{font-variant-numeric:tabular-nums}
 <main class="page">
 <h1>How EHM prices players: wage asks and contract demands</h1>
 <p class="lede"><em>Version 1.0, 1 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play, and not checked against the game's screens.</em></p>
-<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">1. The short version</a></li><li><a href="#s-2-the-wage-ask">2. The wage ask</a></li><li><a href="#s-3-the-reputation-score">3. The reputation score</a></li><li><a href="#s-4-the-three-top-end-squeezes">4. The three top-end squeezes</a></li><li><a href="#s-5-the-contract-demand">5. The contract demand</a></li><li><a href="#s-6-willingness-will-he-sign-with-your-club">6. Willingness: will he sign with your club?</a></li><li><a href="#s-7-the-contract-s-terms">7. The contract's terms</a></li><li><a href="#s-8-which-traits-matter-where">8. Which traits matter where</a></li><li><a href="#s-9-where-the-wage-ask-is-used">9. Where the wage ask is used</a></li><li><a href="#s-10-common-questions">10. Common questions</a></li><li><a href="#s-what-i-left-out-on-purpose">What I left out on purpose</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">1. The short version</a></li><li><a href="#s-2-the-wage-ask">2. The wage ask</a></li><li><a href="#s-3-the-reputation-score">3. The reputation score</a></li><li><a href="#s-4-how-the-top-end-is-squeezed">4. How the top end is squeezed</a></li><li><a href="#s-5-the-contract-demand">5. The contract demand</a></li><li><a href="#s-6-willingness-will-he-sign-with-your-club">6. Willingness: will he sign with your club?</a></li><li><a href="#s-7-the-contract-s-terms">7. The contract's terms</a></li><li><a href="#s-8-which-traits-matter-where">8. Which traits matter where</a></li><li><a href="#s-9-where-the-wage-ask-is-used">9. Where the wage ask is used</a></li><li><a href="#s-10-common-questions">10. Common questions</a></li><li><a href="#s-what-i-left-out-on-purpose">What I left out on purpose</a></li></ol></nav>
 <p>This page explains how Eastside Hockey Manager works out what a player wants to be paid: his wage ask, the contract he demands when you negotiate, the terms of that contract, and which personality traits change it.</p>
 <h2 id="s-how-to-read-this">How to read this</h2>
 <p>Every statement here was <strong>read from the game's own code</strong>, not estimated from watching seasons play out, and it has not been checked against the game's screens. Two labels are used:</p>
@@ -94,7 +94,7 @@ td{font-variant-numeric:tabular-nums}
 </li><li>
 <strong>The reputation score</strong> is built mostly from his current ability and his three reputations (home, current, world). Age and two personality traits, <strong>Loyalty</strong> and <strong>Pressure</strong>, then move it.
 </li><li>
-<strong>The top of the range is squeezed three times</strong>, by fixed rules in the game, not by league settings.
+<strong>The top of the range is squeezed several times</strong>, most of all by a <strong>soft cap</strong>: a forward keeps only 20 % of any ask above 11,500,000 (10,000,000 for other positions). These are fixed rules in the game, not league settings.
 </li><li>
 <strong>What a player demands in a negotiation is not his wage ask.</strong> The game starts from the ask and adjusts it in five stages: it caps his raise, applies floors, multiplies by his <strong>willingness</strong> to sign with your club, and re-prices an unwilling renewal. It then sets the contract's length, salary ladder, clauses and bonuses.
 </li><li>
@@ -141,8 +141,8 @@ A small tie-break of at most ±4.
 </li><li>
 <strong>The second top-end squeeze</strong> (section 4), then the score is held between 1 and 10,000.
 </li></ol>
-<h2 id="s-4-the-three-top-end-squeezes">4. The three top-end squeezes</h2>
-<p>All three use fixed values in the game, not league settings.</p>
+<h2 id="s-4-how-the-top-end-is-squeezed">4. How the top end is squeezed</h2>
+<p>All of these use fixed values in the game, not league settings.</p>
 <ul><li>
 <strong>A boost for established players:</strong> a player aged 23 or older with world reputation of 7,150 or more has his score raised 1.05× if his Loyalty is under 6, or 1.025× if it is 6 or more.
 </li><li>
@@ -154,10 +154,24 @@ up to age 26 the ask is cut by 2.9–10.5 %, more with higher Loyalty;
 </li><li>
 then a player up to 26 with current ability under 170 keeps only 25 % of any ask over 6,000,000;
 </li><li>
-over 26 the cut is 0.8–7.2 %, again more with higher Loyalty.
+over 26 the cut is 0.8–7.2 %, again more with higher Loyalty;
+</li><li>
+then a second Loyalty cut by squad status: none at status 2, up to 10–20 % at status 3, and up to half at status 4–7 (at Loyalty 20);
+</li><li>
+and the ask is capped at 1.1× his current contract's annual wage.
 </li></ul>
+</li><li>
+<strong>At his own club,</strong> every player's ask is cut by Loyalty ÷ 300 (Loyalty ÷ 600 for a key player).
+</li><li>
+<strong>The soft cap, the largest squeeze:</strong> above 11,500,000 for a forward (10,000,000 for other positions), only 20 % of the excess is kept.
+</li><li>
+<strong>The club's own wage figure:</strong> when the club's budget-based figure for his role is higher, the ask is pulled toward it, weighted by Loyalty. A disloyal player asked by another club takes the club's figure in full.
+</li><li>
+<strong>A star forward's raise:</strong> with Ambition 11 or more, Loyalty 5 or less and a high reputation, his ask is raised 1.05–1.2×.
+</li><li>
+<strong>The league's maximum</strong> is applied last and wins over the league's minimum.
 </li></ul>
-<p><strong>So a top player can fall short of his position's maximum.</strong> The curve only reaches it at a score of 10,000, and the top end is squeezed on the way.</p>
+<p><strong>So a top player can fall short of his position's maximum.</strong> The curve only reaches it at a score of 10,000, and the soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M, unless his current contract or the club's own wage figure lifts it. That is arithmetic on the game's rules, not a measured ask.</p>
 <h2 id="s-5-the-contract-demand">5. The contract demand</h2>
 <p>What a player asks for in a negotiation is built in five stages from his wage ask.</p>
 <h3 id="s-5-1-the-starting-point">5.1 The starting point</h3>
@@ -289,7 +303,7 @@ It is held within the league's minimum and maximum lengths.
 <strong>Bonuses:</strong> up to eight performance bonuses, one of them needing Ambition of 15 or more.
 </li></ul>
 <h2 id="s-8-which-traits-matter-where">8. Which traits matter where</h2>
-<div class="tw"><table><thead><tr><th>Trait</th><th>Where it acts</th></tr></thead><tbody><tr><td><strong>Loyalty</strong></td><td>The most widely used. A smaller top-end ask; the minimum stay before a move (12 × Loyalty + 30 days); a rival club divides willingness by Loyalty; the star floor (lower); the floor after a contract ends; up to +19 % on an unwilling renewal (low Loyalty); the no-trade clause; longer deals.</td></tr><tr><td><strong>Ambition</strong></td><td>The trait read most in willingness: it blocks moves to lesser clubs, refuses lower roles and weighs the league's reputation. It also raises the star floor and the starting boost, and one bonus needs it.</td></tr><tr><td><strong>Pressure</strong></td><td>The 1.10× starting boost for top NHL players (with low Loyalty); smaller effects on willingness.</td></tr><tr><td><strong>Professionalism</strong></td><td>The star floor (higher Professionalism, lower demand); how much the club's reputation counts.</td></tr><tr><td><strong>Adaptability</strong></td><td>Moves abroad: who will leave North America, language, and foreign secondary roles.</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Trait</th><th>Where it acts</th></tr></thead><tbody><tr><td><strong>Loyalty</strong></td><td>The most widely used. A smaller top-end ask, including the cut at his own club and the pull toward the club's wage figure; the minimum stay before a move (12 × Loyalty + 30 days); a rival club divides willingness by Loyalty; the star floor (lower); the floor after a contract ends; up to +19 % on an unwilling renewal (low Loyalty); the no-trade clause; longer deals.</td></tr><tr><td><strong>Ambition</strong></td><td>The trait read most in willingness: it blocks moves to lesser clubs, refuses lower roles and weighs the league's reputation. It also raises the star floor, the starting boost and a star forward's wage ask, and one bonus needs it.</td></tr><tr><td><strong>Pressure</strong></td><td>The 1.10× starting boost for top NHL players (with low Loyalty); smaller effects on willingness.</td></tr><tr><td><strong>Professionalism</strong></td><td>The star floor (higher Professionalism, lower demand); how much the club's reputation counts.</td></tr><tr><td><strong>Adaptability</strong></td><td>Moves abroad: who will leave North America, language, and foreign secondary roles.</td></tr></tbody></table></div>
 <h2 id="s-9-where-the-wage-ask-is-used">9. Where the wage ask is used</h2>
 <ul><li>
 <strong>When a new game is created,</strong> a player's database salary is kept only if it is 20–500 % of his default ask and at most a quarter of his club's budget figure. Otherwise the game prices the contract itself.
@@ -298,7 +312,7 @@ It is held within the league's minimum and maximum lengths.
 </li></ul>
 <h2 id="s-10-common-questions">10. Common questions</h2>
 <p><strong>Why does a player ask for 35,000,000?</strong> It is the game's refusal ask: he will not negotiate. It happens when his willingness is very low (section 6), when he is 39 or older and asks big money, or when he is offered a minor role for big money. Willingness is lowest for a player who has a long deal left (on some contracts), is offered a minor role, arrived at his club recently, is looking at a club far below his reputation, or, if he is loyal, would be joining his club's rival.</p>
-<p><strong>Why does a top player not reach his position's maximum wage?</strong> The curve reaches the maximum only at a reputation score of 10,000, and the top end is squeezed three times on the way (section 4). The league's maximum also caps the contract.</p>
+<p><strong>Why does a top player not reach his position's maximum wage?</strong> The curve reaches the maximum only at a reputation score of 10,000, and the top end is squeezed on the way (section 4), most of all by the soft cap: a forward keeps only 20 % of any ask above 11,500,000. His current contract, the club's own wage figure and, in negotiation, the star floor can lift him back up. The league's maximum also caps the contract.</p>
 <h2 id="s-what-i-left-out-on-purpose">What I left out on purpose</h2>
 <ul><li>
 <strong>How any of this was read.</strong> The page says what the game does, not how we found it.

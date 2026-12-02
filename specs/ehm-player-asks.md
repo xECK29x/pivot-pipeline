@@ -25,7 +25,8 @@ so your numbers may differ. Example figures are from the database we tested.
   natural position. Where he sits on it is set by a **reputation score** (1–10,000).
 - **The reputation score** is built mostly from his current ability and his three reputations (home, current, world).
   Age and two personality traits, **Loyalty** and **Pressure**, then move it.
-- **The top of the range is squeezed three times**, by fixed rules in the game, not by league settings.
+- **The top of the range is squeezed several times**, most of all by a **soft cap**: a forward keeps only 20 % of any
+  ask above 11,500,000 (10,000,000 for other positions). These are fixed rules in the game, not league settings.
 - **What a player demands in a negotiation is not his wage ask.** The game starts from the ask and adjusts it in five
   stages: it caps his raise, applies floors, multiplies by his **willingness** to sign with your club, and re-prices an
   unwilling renewal. It then sets the contract's length, salary ladder, clauses and bonuses.
@@ -75,9 +76,9 @@ The score behind the curve is built in steps:
    1.05× at most clubs.
 9. **The second top-end squeeze** (section 4), then the score is held between 1 and 10,000.
 
-## 4. The three top-end squeezes
+## 4. How the top end is squeezed
 
-All three use fixed values in the game, not league settings.
+All of these use fixed values in the game, not league settings.
 
 - **A boost for established players:** a player aged 23 or older with world reputation of 7,150 or more has his score
   raised 1.05× if his Loyalty is under 6, or 1.025× if it is 6 or more.
@@ -86,10 +87,23 @@ All three use fixed values in the game, not league settings.
 - **A cut on asks over 750,000,** when the asking club holds his rights (our reading) and he is not a key player:
   - up to age 26 the ask is cut by 2.9–10.5 %, more with higher Loyalty;
   - then a player up to 26 with current ability under 170 keeps only 25 % of any ask over 6,000,000;
-  - over 26 the cut is 0.8–7.2 %, again more with higher Loyalty.
+  - over 26 the cut is 0.8–7.2 %, again more with higher Loyalty;
+  - then a second Loyalty cut by squad status: none at status 2, up to 10–20 % at status 3, and up to half at status
+    4–7 (at Loyalty 20);
+  - and the ask is capped at 1.1× his current contract's annual wage.
+- **At his own club,** every player's ask is cut by Loyalty ÷ 300 (Loyalty ÷ 600 for a key player).
+- **The soft cap, the largest squeeze:** above 11,500,000 for a forward (10,000,000 for other positions), only 20 % of
+  the excess is kept.
+- **The club's own wage figure:** when the club's budget-based figure for his role is higher, the ask is pulled toward
+  it, weighted by Loyalty. A disloyal player asked by another club takes the club's figure in full.
+- **A star forward's raise:** with Ambition 11 or more, Loyalty 5 or less and a high reputation, his ask is raised
+  1.05–1.2×.
+- **The league's maximum** is applied last and wins over the league's minimum.
 
 **So a top player can fall short of his position's maximum.** The curve only reaches it at a score of 10,000, and the
-top end is squeezed on the way.
+soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M, unless
+his current contract or the club's own wage figure lifts it. That is arithmetic on the game's rules, not a measured
+ask.
 
 ## 5. The contract demand
 
@@ -233,8 +247,8 @@ appeal against his current club's, and, for some contracts, on the time left on 
 
 | Trait | Where it acts |
 |---|---|
-| **Loyalty** | The most widely used. A smaller top-end ask; the minimum stay before a move (12 × Loyalty + 30 days); a rival club divides willingness by Loyalty; the star floor (lower); the floor after a contract ends; up to +19 % on an unwilling renewal (low Loyalty); the no-trade clause; longer deals. |
-| **Ambition** | The trait read most in willingness: it blocks moves to lesser clubs, refuses lower roles and weighs the league's reputation. It also raises the star floor and the starting boost, and one bonus needs it. |
+| **Loyalty** | The most widely used. A smaller top-end ask, including the cut at his own club and the pull toward the club's wage figure; the minimum stay before a move (12 × Loyalty + 30 days); a rival club divides willingness by Loyalty; the star floor (lower); the floor after a contract ends; up to +19 % on an unwilling renewal (low Loyalty); the no-trade clause; longer deals. |
+| **Ambition** | The trait read most in willingness: it blocks moves to lesser clubs, refuses lower roles and weighs the league's reputation. It also raises the star floor, the starting boost and a star forward's wage ask, and one bonus needs it. |
 | **Pressure** | The 1.10× starting boost for top NHL players (with low Loyalty); smaller effects on willingness. |
 | **Professionalism** | The star floor (higher Professionalism, lower demand); how much the club's reputation counts. |
 | **Adaptability** | Moves abroad: who will leave North America, language, and foreign secondary roles. |
@@ -255,8 +269,9 @@ big money. Willingness is lowest for a player who has a long deal left (on some 
 recently, is looking at a club far below his reputation, or, if he is loyal, would be joining his club's rival.
 
 **Why does a top player not reach his position's maximum wage?** The curve reaches the maximum only at a reputation
-score of 10,000, and the top end is squeezed three times on the way (section 4). The league's maximum also caps the
-contract.
+score of 10,000, and the top end is squeezed on the way (section 4), most of all by the soft cap: a forward keeps only
+20 % of any ask above 11,500,000. His current contract, the club's own wage figure and, in negotiation, the star
+floor can lift him back up. The league's maximum also caps the contract.
 
 ## What I left out on purpose
 
