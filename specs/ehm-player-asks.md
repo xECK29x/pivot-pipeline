@@ -84,7 +84,9 @@ All of these use fixed values in the game, not league settings.
   raised 1.05× if his Loyalty is under 6, or 1.025× if it is 6 or more.
 - **A compression above 8,750:** the part of the score above 8,750 is cut to (0.75 − 0.0225 × Loyalty) of itself. He
   keeps about 73 % of it at Loyalty 1 and 30 % at Loyalty 20. **Higher Loyalty means a smaller top-end ask.**
-- **A cut on asks over 750,000,** when the asking club holds his rights (our reading) and he is not a key player:
+- **A cut on asks over 750,000,** when the asking club holds his rights (our reading) and he is not a key player. Whether
+  he counts as key depends on the manager's estimate of his ability against the club's level: exact for a well-known
+  player under a good judge, otherwise partly guesswork that changes from session to session.
   - up to age 26 the ask is cut by 2.9–10.5 %, more with higher Loyalty;
   - then a player up to 26 with current ability under 170 keeps only 25 % of any ask over 6,000,000;
   - over 26 the cut is 0.8–7.2 %, again more with higher Loyalty;
@@ -157,10 +159,21 @@ His demand is at most a cap over his current annual wage:
 
 ### 5.5 Unwilling renewals
 
-- At a renewal the game checks whether he is willing (our reading). If not, the ask becomes the ask × (a multiplier +
-  0.01 × (20 − Loyalty)), at most 35M.
-- The multiplier is 2.0, 1.5 or 1.25 when bigger clubs are interested, and some refusals go straight to 35M.
-- **A low-Loyalty player adds up to 19 %.**
+At a renewal the game checks whether he is willing to stay.
+
+- **Outright no:** a teenager who has outgrown a small club, some contracts, and a young player at a non-NHL club
+  whose NHL rights another club holds.
+- **Outright yes:** a club well above him in reputation.
+- **Otherwise** he gets a score from his reputation against the club's, his rights, his Loyalty and his age (it peaks
+  at 31–35), and he is unwilling when it is over 2.1 − 0.05 × Ambition. **An ambitious player is unwilling sooner; a
+  loyal player scores lower and accepts a lower offer.**
+- **Too early is a refusal.** With more than 6 × (Loyalty + 25) days left on his deal he is always unwilling, and with
+  more than 90 days left that means the 35,000,000 refusal ask. In practice, **a renewal opened more than 5–9 months
+  before his deal ends meets a refusal ask.**
+- **Closer to the end,** an unwilling player compares the offer with his own ask, more forgivingly the more loyal he
+  is (the offer × (1 + 0.02 × Loyalty)).
+- **When unwilling,** the ask becomes the ask × (a multiplier + 0.01 × (20 − Loyalty)), at most 35M, or 35M outright
+  for a large multiplier. **A low-Loyalty player adds up to 19 %.**
 
 ## 6. Willingness: will he sign with your club?
 
