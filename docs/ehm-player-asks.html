@@ -102,7 +102,7 @@ td{font-variant-numeric:tabular-nums}
 </li></ul>
 <h2 id="s-2-the-wage-ask">2. The wage ask</h2>
 <p>The game prices a player's wage ask like this:</p>
-<blockquote><p>ask = minimum full-time wage + (position maximum − minimum full-time wage) × (reputation score ÷ 10,000) ^ wage spread</p></blockquote>
+<p class="formula"><strong>ask = minimum full-time wage + (position maximum − minimum full-time wage) × (reputation score ÷ 10,000) ^ wage spread</strong></p>
 <ul><li>
 <strong>The minimum full-time wage, the three position maximums (forward, defence, goalie) and the wage spread</strong> come from a club's finance settings in the database.
 </li><li>
@@ -191,6 +191,153 @@ The 1.1× cap (1,650,000) does not bite.
 So the cut holds his ask at his current wage, where without it he would have asked 2,000,000.
 </li></ul>
 <p><strong>So a top player can fall short of his position's maximum.</strong> The curve only reaches it at a score of 10,000, and the soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M, unless his current contract or the club's own wage figure lifts it. That is arithmetic on the game's rules, not a measured ask.</p>
+<p><strong>Try it:</strong> follow a player's wage ask through these steps.</p>
+<style>
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:.6rem}
+.calc>*{margin:0;min-width:0}.calc h3{margin:0}
+.calc-note{color:var(--muted);font-size:.92rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+.presets button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem}
+.calc-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;color:var(--muted);font-weight:500}
+.calc-grid input,.calc-grid select{font:inherit;font-size:1rem;padding:.45rem .55rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.calc-checks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.88rem;color:var(--ink)}
+.calc-checks label{display:flex;align-items:center;gap:.4rem}
+.calc-fs{border:1px solid var(--line);border-radius:6px;padding:.8rem;margin:0}
+.calc-fs legend{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 .3rem}
+.calc-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;max-width:none}
+.calc-k{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.calc-big{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-sub{color:var(--muted);font-size:.9rem}
+.chart-wrap{overflow-x:auto}.chart-wrap svg{width:100%;min-width:320px;height:auto;display:block}
+.formula{background:var(--accent-soft,rgba(92,192,230,.12));border-left:3px solid var(--accent);padding:.8rem 1rem;font-size:.92rem;max-width:none;overflow-wrap:anywhere}
+.step-skip{color:var(--muted)}
+.verdict{border-left:3px solid var(--accent);padding:.5rem .8rem;background:var(--bg);border-radius:4px}
+.verdict.no{border-left-color:#d9534f}
+</style>
+<section class="calc" aria-labelledby="ask-h">
+<h3 id="ask-h">Wage-ask calculator</h3>
+<p class="calc-note">Enter a finance row and a player, and follow his wage ask step by step through the rules on this page. This is the <strong>wage ask</strong>: the figure his contract demand then starts from (section 5), not what he will ask in a negotiation. A few steps that depend on hidden club and nation data are left out and marked below, so treat the result as close, not exact.</p>
+<div class="presets" role="group" aria-label="Examples">
+<button type="button" data-p="star">Star forward at his own club</button>
+<button type="button" data-p="depth">Depth winger renewing</button>
+<button type="button" data-p="prospect">Young prospect</button>
+<button type="button" data-p="vet">Veteran defenceman</button>
+</div>
+<fieldset class="calc-fs"><legend>The finance row (from the database)</legend>
+<div class="calc-grid">
+<label>Min full-time wage<input id="a-min" type="number" min="0" step="5000" value="175000"></label>
+<label>Max wage for his position<input id="a-max" type="number" min="0" step="100000" value="21000000"></label>
+<label>Wage spread<input id="a-spread" type="number" min="1" max="10" step="0.1" value="3.2"></label>
+<label>Position<select id="a-pos"><option value="F">Forward</option><option value="D">Defence</option><option value="G">Goalie</option></select></label>
+</div></fieldset>
+<fieldset class="calc-fs"><legend>The player</legend>
+<div class="calc-grid">
+<label>Current ability (1–200)<input id="a-ca" type="number" min="1" max="200" step="1" value="170"></label>
+<label>Home reputation<input id="a-home" type="number" min="0" max="10000" step="50" value="8000"></label>
+<label>Current reputation<input id="a-cur" type="number" min="0" max="10000" step="50" value="8500"></label>
+<label>World reputation<input id="a-world" type="number" min="0" max="10000" step="50" value="7500"></label>
+<label>Club reputation<input id="a-club" type="number" min="0" max="10000" step="50" value="7000"></label>
+<label>Age<input id="a-age" type="number" min="15" max="45" step="1" value="28"></label>
+<label>Loyalty (1–20)<input id="a-loy" type="number" min="1" max="20" step="1" value="10"></label>
+<label>Ambition (1–20)<input id="a-amb" type="number" min="1" max="20" step="1" value="10"></label>
+<label>Squad status (1 = key)<select id="a-st"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></label>
+<label>Current annual wage (0 = none)<input id="a-wage" type="number" min="0" step="50000" value="1500000"></label>
+</div>
+<div class="calc-checks">
+<label><input id="a-own" type="checkbox" checked> At his own club</label>
+<label><input id="a-rights" type="checkbox" checked> Asking club holds his rights</label>
+<label><input id="a-region" type="checkbox"> From another region than the club</label>
+<label><input id="a-young" type="checkbox"> 21 or under with little record</label>
+</div></fieldset>
+<p class="calc-out"><span class="calc-k">Wage ask</span> <output class="calc-big" id="a-out">–</output> <span class="calc-sub" id="a-sub"></span></p>
+<div class="chart-wrap"><svg id="a-chart" viewBox="0 0 640 260" role="img" aria-label="Wage ask against reputation score for the finance row entered"></svg></div>
+<div class="tw"><table class="calc-table"><thead><tr><th>Step</th><th>What happens</th><th>Running figure</th></tr></thead><tbody id="a-steps"></tbody></table></div>
+<fieldset class="calc-fs"><legend>Renewal timing</legend>
+<div class="calc-grid">
+<label>Days left on his deal<input id="a-days" type="number" min="0" max="3000" step="10" value="200"></label>
+</div>
+<p class="verdict" id="a-renew">–</p>
+</fieldset>
+</section>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+  var money=function(n){return n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':fmt(n)};
+  var PRE={
+    star:{ca:185,home:9500,cur:9600,world:9200,club:8500,age:27,loy:10,amb:12,st:1,wage:0,own:true,rights:true,region:false,young:false,pos:'F'},
+    depth:{ca:135,home:6000,cur:6200,world:4500,club:7000,age:28,loy:10,amb:10,st:4,wage:1500000,own:true,rights:true,region:false,young:false,pos:'F'},
+    prospect:{ca:120,home:3000,cur:3500,world:1200,club:6500,age:20,loy:8,amb:14,st:5,wage:0,own:false,rights:false,region:false,young:true,pos:'F'},
+    vet:{ca:150,home:7500,cur:7000,world:7300,club:7000,age:33,loy:16,amb:8,st:3,wage:3000000,own:true,rights:true,region:false,young:false,pos:'D'}
+  };
+  var ids={ca:'a-ca',home:'a-home',cur:'a-cur',world:'a-world',club:'a-club',age:'a-age',loy:'a-loy',amb:'a-amb',st:'a-st',wage:'a-wage',pos:'a-pos'};
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+  function composite(v){
+    var home=v.home,cur=v.cur,world=v.world,L=v.loy, rows=[];
+    var m=Math.max(home,cur,world); rows.push(['Starting point','The highest of his three reputations',fmt(m)]);
+    if(world<1750&&m>3250){m=3250+(m-3250)/5; rows.push(['Little known worldwide','Keeps a fifth of the part above 3,250',fmt(m)]);}
+    if(v.young){m*=0.8; rows.push(['Young, little record','× 0.8',fmt(m)]);}
+    cur=Math.max(cur,0.35*v.club); home=Math.max(home,0.35*v.club); world=Math.max(world,0.2625*v.club);
+    var C=(2*(25*v.ca+2*m+world+cur)+home)/10; rows.push(['Reputation score','(2 × (25 × ability + 2 × that + world + current) + home) ÷ 10, after the club lift',fmt(C)]);
+    if(v.age>=23&&world>=7150){var f=L<6?1.05:1.025;C*=f;rows.push(['Established player','× '+f+' (age 23+, world 7,150+)',fmt(C)]);}
+    if(v.region){if(C<1500){C=1500;rows.push(['Other region','Raised to 1,500',fmt(C)]);}else{C*=1.05;rows.push(['Other region','× 1.05',fmt(C)]);}}
+    if(C>8750){C=8750+(0.75-0.0225*L)*(C-8750);rows.push(['Compression above 8,750','Keeps '+Math.round((0.75-0.0225*L)*100)+' % of the part above 8,750',fmt(C)]);}
+    C=Math.min(10000,Math.max(1,C)); return {C:C,rows:rows};
+  }
+  function curve(C,v){return v.min+(v.max-v.min)*Math.pow(C/10000,v.spread)}
+  function softCap(a,v){var T=v.pos==='F'?11500000:10000000;return a>T?T+0.2*(a-T):a}
+  function read(){return {min:num('a-min'),max:num('a-max'),spread:num('a-spread')||1,pos:$('a-pos').value,ca:num('a-ca'),home:num('a-home'),cur:num('a-cur'),world:num('a-world'),club:num('a-club'),age:num('a-age'),loy:Math.min(20,Math.max(1,num('a-loy'))),amb:Math.min(20,Math.max(1,num('a-amb'))),st:parseInt($('a-st').value,10),wage:num('a-wage'),own:$('a-own').checked,rights:$('a-rights').checked,region:$('a-region').checked,young:$('a-young').checked}}
+  function calc(){
+    var v=read(), L=v.loy, comp=composite(v), rows=comp.rows.slice(), C=comp.C;
+    var a=curve(C,v); rows.push(['The curve','min + (max − min) × (score ÷ 10,000) ^ spread',money(a)]);
+    if(v.age-v.amb/4>35){a*=0.9;rows.push(['Age against Ambition','× 0.9 (age − Ambition ÷ 4 over 35)',money(a)]);}
+    if(v.rights&&a>750000&&v.st!==1){
+      if(v.age<=26){a*=(0.975-0.004*L);rows.push(['750,000 cut: age','× '+(0.975-0.004*L).toFixed(3)+' (up to 26)',money(a)]);
+        if(v.ca<170&&a>6e6){a=6e6+0.25*(a-6e6);rows.push(['750,000 cut: young, under 170','Keeps a quarter above 6M',money(a)]);}}
+      else{a*=(0.995-L/300);rows.push(['750,000 cut: age','× '+(0.995-L/300).toFixed(4)+' (over 26)',money(a)]);}
+      var s2=v.st===3?(0.9-0.01*L):(v.st>=4?(0.9-0.02*L):1);
+      if(s2!==1){a*=s2;rows.push(['750,000 cut: role','× '+s2.toFixed(2)+' (status '+v.st+')',money(a)]);}
+      if(v.wage>0&&a>1.1*v.wage){a=1.1*v.wage;rows.push(['Raise cap','At most 1.1 × his current wage',money(a)]);}
+    } else rows.push(['750,000 cut',v.st===1?'Not applied: key player':(!v.rights?'Not applied: the club does not hold his rights':'Not applied: ask under 750,000'),money(a)]);
+    if(v.own){var d=v.st===1?600:300;a*=(1-L/d);rows.push(['At his own club','× (1 − Loyalty ÷ '+d+')',money(a)]);}
+    rows.push(['<span class="step-skip">Nation and reputation ratio</span>','<span class="step-skip">Not modelled (depend on hidden data)</span>',money(a)]);
+    a=Math.max(a,7500);
+    var sc=softCap(a,v); if(sc!==a){rows.push(['Soft cap','Keeps 20 % above '+(v.pos==='F'?'11.5M':'10M'),money(sc)]);a=sc;}
+    rows.push(['<span class="step-skip">Club wage blend, status weighting, star raise</span>','<span class="step-skip">Not modelled (depend on the club and contract)</span>',money(a)]);
+    if(v.wage>0&&v.age<34&&a<v.wage){a=v.wage;rows.push(['Current-wage floor','Under contract: never below his current wage',money(a)]);}
+    if(a>v.max){a=v.max;rows.push(['League maximum','Capped',money(a)]);}
+    $('a-out').textContent=fmt(a);
+    $('a-sub').textContent='reputation score '+fmt(C)+' · curve '+money(curve(C,v));
+    $('a-steps').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+    draw(v,C,a);
+    var days=num('a-days'), T=6*(L+25);
+    var out=$('a-renew');
+    if(days>T){out.className='verdict no';out.textContent=days>90?('Renewal opened too early: with more than '+T+' days left (6 × (Loyalty + 25)) he is always unwilling, and with over 90 days left that means the 35,000,000 refusal ask.'):('Always unwilling at this distance.');}
+    else{out.className='verdict';out.textContent='Inside '+T+' days: the renewal check scores him normally (his reputation against the club\'s, rights, Loyalty and age, against 2.1 − 0.05 × Ambition).';}
+  }
+  function draw(v,C,ask){
+    var W=640,H=260,l=64,r=12,t=14,b=34,pw=W-l-r,ph=H-t-b,top=Math.max(v.max,1);
+    var X=function(c){return l+pw*c/10000},Y=function(y){return t+ph*(1-y/top)};
+    var s='';
+    [0,0.25,0.5,0.75,1].forEach(function(f){var val=top*f,y=Y(val);s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"></line><text x="'+(l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+money(val)+'</text>'});
+    [0,2500,5000,7500,10000].forEach(function(c){s+='<text x="'+X(c)+'" y="'+(H-b+18)+'" text-anchor="'+(c===0?'start':c===10000?'end':'middle')+'" font-size="11" fill="var(--muted)">'+fmt(c)+'</text>'});
+    s+='<text x="'+(l+pw/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="11" fill="var(--muted)">Reputation score</text>';
+    var p1='',p2='';for(var i=0;i<=100;i++){var c=i*100,y1=curve(c,v),y2=softCap(y1,v);p1+=(i?'L':'M')+X(c).toFixed(1)+' '+Y(y1).toFixed(1);p2+=(i?'L':'M')+X(c).toFixed(1)+' '+Y(y2).toFixed(1)}
+    s+='<path d="'+p1+'" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"></path>';
+    s+='<path d="'+p2+'" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>';
+    s+='<circle cx="'+X(C)+'" cy="'+Y(Math.min(ask,top))+'" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"></circle>';
+    s+='<text x="'+(W-r)+'" y="'+(t+12)+'" text-anchor="end" font-size="11" fill="var(--muted)">dashed: the curve · solid: after the soft cap · dot: this player</text>';
+    $('a-chart').innerHTML=s;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.calc .presets button'),function(bt){bt.addEventListener('click',function(){var p=PRE[bt.getAttribute('data-p')];
+    Object.keys(ids).forEach(function(k){$(ids[k]).value=p[k]});$('a-own').checked=p.own;$('a-rights').checked=p.rights;$('a-region').checked=p.region;$('a-young').checked=p.young;calc();})});
+  Array.prototype.forEach.call(document.querySelectorAll('.calc input,.calc select'),function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  calc();
+})();
+</script>
+
 <h2 id="s-5-the-contract-demand">5. The contract demand</h2>
 <p>What a player asks for in a negotiation is built in five stages from his wage ask.</p>
 <h3 id="s-5-1-the-starting-point">5.1 The starting point</h3>

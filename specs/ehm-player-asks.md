@@ -137,6 +137,8 @@ soft cap does most of the rest. In the database we tested, a fresh ask for an NH
 his current contract or the club's own wage figure lifts it. That is arithmetic on the game's rules, not a measured
 ask.
 
+**Try it:** the web version of this page has a wage-ask calculator that follows a player's ask through these steps, with a chart of the curve and the soft cap.
+
 ## 5. The contract demand
 
 What a player asks for in a negotiation is built in five stages from his wage ask.
