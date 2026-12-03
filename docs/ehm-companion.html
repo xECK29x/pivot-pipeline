@@ -408,6 +408,18 @@
   .warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);border-radius:8px;padding:.55rem .7rem;color:var(--text-primary);font-size:.9rem;line-height:1.5}
   .clip{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--bg-elevated);aspect-ratio:16/10}
   .clip video,.clip img{display:block;width:100%;height:100%;object-fit:cover}
+  .feature.wide{grid-column:1/-1}
+  .subcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.8rem;margin-top:.3rem}
+  .subcard{background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+  .subcard h5{font-family:var(--font-display);font-size:.98rem;margin:0;color:var(--text-primary)}
+  .subcard p{font-size:.92rem}
+  .subcard .meta{margin-top:auto}
+  .howgame{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent-emerald);border-radius:12px;padding:1.3rem 1.4rem;margin-top:1.2rem}
+  .howgame h4{font-family:var(--font-display);font-size:1.15rem;margin:0 0 .6rem;color:var(--text-primary)}
+  .howgame p,.howgame li{color:var(--text-secondary);font-size:.97rem;line-height:1.6}
+  .howgame-need{font-family:var(--font-display);font-weight:600;color:var(--text-primary);margin-top:.8rem;font-size:.95rem}
+  .howgame ul{padding-left:1.2rem;margin-top:.3rem}
+  .howgame li{margin-bottom:.3rem}
   .plain-list{padding-left:1.3rem;margin-top:1rem;color:var(--text-secondary)}
   .plain-list li{margin-bottom:.45rem}
   @media (max-width:768px){.features,.sides{grid-template-columns:1fr}}
@@ -573,12 +585,60 @@
   </div>
 
   <div class="group-head"><h3>Game side</h3><span>While EHM is running</span></div>
+  <div class="howgame">
+    <h4>How the Game side works with the running game</h4>
+    <p>The Game side reads the game while it runs, the way a second screen would, and can also edit it when you ask. Nothing changes until you confirm; every edit shows a preview first, and most can be undone. It never touches your save files (edits land in your save only when you save in EHM) and never sends your data anywhere.</p>
+    <div class="howgame-need">What you need:</div>
+    <ul>
+      <li>EHM running on the same Windows PC, with a game loaded.</li>
+      <li>Pause the game before editing; reading also works while it runs.</li>
+      <li>Single player and online host supported (host edits need the commissioner's confirmation); online clients can view nothing.</li>
+      <li>After swapping divisions or affiliates, save and reload.</li>
+      <li>No administrator rights needed. Run EHM Companion the same way you run EHM.</li>
+    </ul>
+  </div>
   <div class="features">
-    <article class="feature game" id="live">
+    <article class="feature game wide" id="live">
       <h4>Live</h4>
       <p>The game you have open in EHM, as it stands today: players, clubs, staff, unsigned players, standings, results and playoffs. See what's changed since your last save.</p>
       
-            <div class="meta"><div><strong>Where:</strong> Live.</div><div><strong>Known limits:</strong> Live's date can be up to a day behind the game's. While EHM is loading a save, a page can show an error instead of waiting.</div></div>
+            <div class="subcards">
+        <div class="subcard">
+          <h5>Player view</h5>
+          <p>See a player's ratings, positions, personality, reputation and injuries straight from your running game. Updates as the game moves on; no export or save needed.</p>
+          
+          <div class="meta"><div><strong>Known limits:</strong> in online games, hosts see only what the league allows; clients see nothing (the client doesn't hold the world).</div></div>
+        </div>
+        <div class="subcard">
+          <h5>Contracts and salary cap</h5>
+          <p>Every contract at a club: wage, years, type, and how it counts against the cap, worked out the way the game does it. Shows cap room, buried and injured-reserve players, and payroll.</p>
+          
+          <div class="meta"><div><strong>Known limits:</strong> the game's own screens can show an older payroll until you open the club's Finances page; money is rounded the way the game rounds it.</div><div><a href="ehm-salary-cap.html">How the salary cap works in EHM →</a></div></div>
+        </div>
+        <div class="subcard">
+          <h5>Club finances</h5>
+          <p>Budget, payroll and balance for any club, side by side. Spot clubs over budget across a whole league at a glance.</p>
+          
+          <div class="meta"><div><strong>Known limits:</strong> read at the moment you look; the game recalculates some figures overnight.</div></div>
+        </div>
+        <div class="subcard">
+          <h5>History</h5>
+          <p>Season-by-season records for players and clubs, including international games.</p>
+          <div class="meta"><div><strong>Known limits:</strong> only what the game itself still keeps.</div></div>
+        </div>
+        <div class="subcard">
+          <h5>Draft and scouting</h5>
+          <p>Draft information, and which scout is assigned where.</p>
+          <div class="meta"><div><strong>Known limits:</strong> scouting covers human-managed clubs only.</div></div>
+        </div>
+        <div class="subcard">
+          <h5>Affiliations and leagues</h5>
+          <p>Each club's farm and junior affiliates, its league and division, and the international season.</p>
+          
+          <div class="meta"><div><strong>Known limits:</strong> view only on this card; changes are made through Edit.</div></div>
+        </div>
+      </div>
+      <div class="meta"><div><strong>Where:</strong> Live.</div><div><strong>Known limits:</strong> Live's date can be up to a day behind the game's. While EHM is loading a save, a page can show an error instead of waiting.</div></div>
     </article>
     <article class="feature game" id="together">
       <h4>Save and Game together</h4>
