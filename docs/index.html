@@ -321,6 +321,10 @@
     margin-top: 0.25rem;
   }
 
+
+  .league-tile-status{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;margin-top:.35rem;padding:.1rem .4rem;border-radius:999px;display:inline-block;border:1px solid var(--border);color:var(--text-muted)}
+  .league-tile-status.cur{color:var(--accent-emerald);border-color:rgba(16,185,129,.45)}
+  .league-tile-status.next{color:var(--accent-amber);border-color:rgba(245,158,11,.45)}
   /* Release timeline */
   .release-list {
     margin-top: 2rem;
@@ -384,6 +388,7 @@
       <span>Pivot Pipeline</span>
     </a>
     <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
       <li><a href="#docs">Docs</a></li>
       <li><a href="#guides">Guides</a></li>
       <li><a href="#leagues">Leagues</a></li>
@@ -396,40 +401,145 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-eyebrow">Documentation Home</div>
-    <h1>Player ratings,<br>analytically grounded.</h1>
+    <h1>Player ratings,<br>built on the game's own scale.</h1>
     <p class="hero-subtitle">
-      The Pivot Pipeline transforms 60+ real-world hockey data sources into Eastside Hockey Manager player ratings across 17 league pipelines. Every rating is auditable, defensible, and built on the data each league actually tracks.
+      The Pivot Pipeline turns real hockey data into Eastside Hockey Manager ratings. Every attribute is placed on the scale the game itself uses, scouting adds small checked steps on top, and every release is read back from the game after import.
     </p>
     <div class="hero-stats">
       <div>
-        <div class="hero-stat-value">14,500+</div>
-        <div class="hero-stat-label">Players Rated</div>
+        <div class="hero-stat-value">2,349</div>
+        <div class="hero-stat-label">Players re-rated this season</div>
       </div>
       <div>
-        <div class="hero-stat-value">17</div>
-        <div class="hero-stat-label">League Pipelines</div>
+        <div class="hero-stat-value">2</div>
+        <div class="hero-stat-label">Pipelines current: NHL, AHL</div>
       </div>
       <div>
-        <div class="hero-stat-value">630+</div>
-        <div class="hero-stat-label">Scouted Prospects</div>
+        <div class="hero-stat-value">121,000+</div>
+        <div class="hero-stat-label">Values checked after import</div>
       </div>
       <div>
-        <div class="hero-stat-value">~28k</div>
-        <div class="hero-stat-label">Lines of Code</div>
+        <div class="hero-stat-value">4</div>
+        <div class="hero-stat-label">Game guides</div>
       </div>
     </div>
     <div>
-      <a href="pipeline-guide.html" class="hero-cta">
-        Read the Pipeline Guide →
+      <a href="#how" class="hero-cta">
+        How a rating is built →
       </a>
-      <a href="data-sources.html" class="hero-cta-secondary">
-        Explore Data Sources
+      <a href="#guides" class="hero-cta-secondary">
+        How EHM works
       </a>
     </div>
   </div>
 </header>
 
 <div class="content">
+
+<style>
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:2rem;align-items:start}
+  .step{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.4rem 1.1rem;position:relative;display:flex;flex-direction:column;gap:.6rem}
+  .step-num{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;color:var(--accent-cyan);text-transform:uppercase}
+  .step h3{font-family:var(--font-display);font-size:1.2rem;margin:0;color:var(--text-primary)}
+  .step p{margin:0;color:var(--text-secondary);font-size:.98rem;line-height:1.6}
+  .step details{margin-top:.2rem;border-top:1px solid var(--border);padding-top:.6rem}
+  .step summary{cursor:pointer;font-family:var(--font-display);font-size:.9rem;color:var(--accent-blue);list-style:none}
+  .step summary::-webkit-details-marker{display:none}
+  .step summary::after{content:" +"}
+  .step details[open] summary::after{content:" −"}
+  .step ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--text-secondary);font-size:.93rem;line-height:1.6}
+  .step li{margin-bottom:.45rem}
+  .step li strong{color:var(--text-primary)}
+  .step .tag{display:inline-block;font-family:var(--font-mono);font-size:.68rem;padding:.1rem .45rem;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);margin-left:.3rem;vertical-align:middle}
+  .step .guides{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+  .step .guides a{font-size:.82rem;padding:.25rem .6rem;border:1px solid var(--border);border-radius:999px;color:var(--accent-cyan);text-decoration:none}
+  .step .guides a:hover{border-color:var(--accent-cyan)}
+  .s1{border-top:3px solid var(--accent-blue)} .s2{border-top:3px solid var(--accent-cyan)} .s3{border-top:3px solid var(--accent-emerald)}
+  .s4{border-top:3px solid var(--accent-amber)} .s5{border-top:3px solid var(--accent-purple)} .s6{border-top:3px solid var(--accent-pink)}
+</style>
+<section id="how">
+  <div class="section-label">The method</div>
+  <h2>How a rating is built</h2>
+  <p>Six steps take a player from real-world data to the ratings in your database. Open any step to see how it works.</p>
+
+  <div class="steps">
+    <article class="step s1">
+      <div class="step-num">Step 1</div>
+      <h3>The data</h3>
+      <p>Every rating starts from real hockey data: league stats and tracking, contracts and rosters, and scouting.</p>
+      <details><summary>How it works</summary><ul>
+        <li><strong>Stats and tracking:</strong> NHL EDGE puck and player tracking, NHL shift data, MoneyPuck, Evolving Hockey, AllThreeZones and more. Each league uses what it actually tracks.</li>
+        <li><strong>Rosters and positions:</strong> CapWages' roster tables and position lists. Contracts are the database's own.</li>
+        <li><strong>Scouting:</strong> EliteProspects' prospects guide (grades) and draft rankings, PuckPedia's prospect notes, The Athletic's prospect rankings and NHL Central Scouting. We describe how each is used and never reproduce their content.</li>
+        <li><strong>One date per release:</strong> each release's data is pulled as of a single cut-off date (the database export is always the latest), from admitted sources only.</li>
+      </ul></details>
+    </article>
+
+    <article class="step s2">
+      <div class="step-num">Step 2</div>
+      <h3>Who is who</h3>
+      <p>Before anything is rated, every player is matched to the right person, with EliteProspects as the referee.</p>
+      <details><summary>How it works</summary><ul>
+        <li><strong>EliteProspects decides</strong> birth dates, name spellings and duplicates. When a league's own site disagrees, it is treated as evidence. If EliteProspects is wrong, a correction is sent to it, so the fix lands at the source.</li>
+        <li><strong>Id first:</strong> a player is matched by his EliteProspects id whenever it is known. About 9,800 database players are linked by a confirmed id.</li>
+        <li><strong>Otherwise exact:</strong> the same surname and an exact birth date. A first-name variant (Mike / Michael) is accepted only with an exact date. A birth date that is merely close never counts: when near dates were once accepted, most turned out to be two different players.</li>
+        <li><strong>Confirmed alternate names:</strong> nicknames and transliterations go on a list only once confirmed, and an addition is refused if it would let a name point to two people.</li>
+        <li><strong>Positions:</strong> for NHL and AHL players, the position EliteProspects lists (for example C/RW or D) is checked against the roster source's position lists, which the ratings use. In the first check they disagreed on one player.</li>
+      </ul></details>
+    </article>
+
+    <article class="step s3">
+      <div class="step-num">Step 3</div>
+      <h3>The model</h3>
+      <p>Each attribute is placed on the scale the game itself uses, and anything that can't be modelled reliably is left for the game to fill.</p>
+      <details><summary>How it works</summary><ul>
+        <li><strong>The game's own scale:</strong> every attribute is placed against what the game holds for players of the same position and ability, measured from what the game itself fills in when it loads a database, on our own database and on the default database shipped with the game as a pure reference. A 140-ability defenceman gets values that look like the game's own 140-ability defencemen. The old hand-written attribute limits are retired.</li>
+        <li><strong>Ship 0 and let the game fill it:</strong> where an attribute can't be modelled reliably (too few games, no input, or a mental attribute with no measured basis), the model writes 0 and the game fills it at the start of a world. An estimate is never shipped as if it were measured.</li>
+        <li><strong>Young players:</strong> the mentals that grow with age (Anticipation, Decisions, Creativity) take an age-based growth target. Scouting evidence moves them a measured step from there. A young player who is already an established NHL regular is treated as established.</li>
+        <li><strong>One step for career history:</strong> a player's career can move an attribute by at most one step, so it never piles up on what this season's stats already say.</li>
+        <li><strong>Ability follows performance:</strong> each re-rate places a player by how he is performing this season among players of his league and position, and blends that with his rating at the start of the season; the more games he has played, the more this season counts.</li>
+      </ul></details>
+    </article>
+
+    <article class="step s4">
+      <div class="step-num">Step 4</div>
+      <h3>Scouting on top</h3>
+      <p>In the NHL pipeline, scouting nudges a value by one small step, on the game's own scale, and sets the draft class's potential targets. The other pipelines don't use it yet.</p>
+      <details><summary>How it works</summary><ul>
+        <li><strong>Grades first, then prose:</strong> a scout's numeric grade sets the nudge; where there is none, a clear line in a written report does.</li>
+        <li><strong>Small steps:</strong> a nudge moves a value one step down or up, placed at the game's 30th or 70th percentile for his position and ability.</li>
+        <li><strong>Personality from the reports:</strong> for young players, a clear trait in a scout's report nudges that attribute (Work Rate or Temperament, for example) rather than leaving it to the game; Determination and Pressure are next. In the NHL pipeline, an established player's personality is written from his data where it exists, and from his ability and age otherwise.</li>
+        <li><strong>Scouting shapes young players:</strong> it adjusts the age-based growth target rather than being overwritten by it, and it sets the draft class's potential targets.</li>
+        <li><strong>Draft classes:</strong> next year's draft class is built from the same scouting work: players are ordered by a public consensus ranking, each held within the band NHL Central Scouting's rating gives him, with as many players in each tier as our Prospect Generator's normal class.</li>
+      </ul></details>
+    </article>
+
+    <article class="step s5">
+      <div class="step-num">Step 5</div>
+      <h3>Checked against the game</h3>
+      <p>We read the game's own code and simulate seasons in test worlds to learn what it does with a database, then build the model to match.</p>
+      <details><summary>How it works</summary><ul>
+        <li><strong>Season simulations:</strong> test worlds are simmed forward and measured: how attributes grow by age, how much of their potential young players actually reach, and what the game puts into an attribute left at 0. These measurements set the youth targets and decide which attributes ship 0.</li>
+        <li><strong>What a player asks to be paid:</strong> four personality attributes, Loyalty, Ambition, Pressure and Professionalism, feed directly into a player's wage ask and his contract demands in the game: the length and role he asks for, clauses and bonuses, and his yearly raise. Adaptability also counts in whether he will sign at all. So modelling them shapes how he negotiates. <span class="tag">From the game's code</span></li>
+        <li><strong>Read the research:</strong></li>
+      </ul>
+      <div class="guides"><a href="ehm-player-asks.html">How EHM prices players</a><a href="ehm-finances.html">How finances work</a></div>
+      </details>
+    </article>
+
+    <article class="step s6">
+      <div class="step-num">Step 6</div>
+      <h3>Review, release, read-back</h3>
+      <p>Every release is reviewed player by player before it ships, and checked value by value after import.</p>
+      <details><summary>How it works</summary><ul>
+        <li><strong>Review:</strong> each candidate is reviewed player by player: each team's depth, every value against the database's, and what changed since the last release, and why.</li>
+        <li><strong>Nothing ships by default:</strong> each player who ships is selected, and his ability, potential, role or any attribute can be set by hand.</li>
+        <li><strong>One production run:</strong> the release is one run on that day's database, checked against the candidate that was reviewed.</li>
+        <li><strong>The read-back:</strong> after import the database is exported again and every value the release wrote is checked against it. The latest release checked more than 121,000 values.</li>
+      </ul></details>
+    </article>
+  </div>
+</section>
 
 <section id="docs">
   <div class="section-label">Documentation</div>
@@ -441,7 +551,7 @@
       <div class="doc-card-status">Live</div>
       <div class="doc-card-icon blue">📖</div>
       <div class="doc-card-title">The Pipeline Guide</div>
-      <div class="doc-card-desc">A comprehensive visual walkthrough of how raw hockey data becomes player ratings. Written for hockey fans first, technical readers second. Covers every modeling phase, the data sources, the CA tier system, and the role suggestion engine.</div>
+      <div class="doc-card-desc">The full method guide, written for hockey fans first. Being rewritten for 2026-27; until then this is the spring 2026 edition, and "How a rating is built" above is current.</div>
       <div class="doc-card-arrow">Open the guide →</div>
     </a>
 
@@ -449,7 +559,7 @@
       <div class="doc-card-status">Live</div>
       <div class="doc-card-icon cyan">🌍</div>
       <div class="doc-card-title">Data Sources by League</div>
-      <div class="doc-card-desc">What data does each of the 17 league pipelines actually use? With three example players per league (top forward, defenseman, and goalie), this is the deep dive into what makes each league's ratings tick.</div>
+      <div class="doc-card-desc">What data each league pipeline uses, with example players per league. Spring 2026 edition; a 2026-27 refresh is coming.</div>
       <div class="doc-card-arrow">Browse leagues →</div>
     </a>
 
@@ -457,7 +567,7 @@
       <div class="doc-card-status">Live</div>
       <div class="doc-card-icon emerald">⚙️</div>
       <div class="doc-card-title">Pipeline Flow</div>
-      <div class="doc-card-desc">The architecture diagram. From raw scraping through master file build, modeling phases, scouting overlay, cross-pipeline reconciliation, final merge, and into the playable EHM database.</div>
+      <div class="doc-card-desc">The architecture diagram, from raw data to the playable EHM database. Spring 2026 edition; being redrawn for 2026-27.</div>
       <div class="doc-card-arrow">View the flow →</div>
     </a>
 
@@ -529,94 +639,117 @@
 
 <section id="leagues">
   <div class="section-label">Coverage</div>
-  <h2>17 league pipelines, one rating scale</h2>
-  <p>Every league below is rated on the same absolute Current Ability scale. An SHL first-liner at CA 110 sits exactly where you'd expect relative to an AHL top-six forward or NHL bottom-six player.</p>
+  <h2>Coverage for 2026-27</h2>
+  <p>Each pipeline is to rate its own league's contracted players, on one shared ability scale. The NHL and AHL are current for 2026-27; this season the AHL pipeline has also rated the ECHL and SPHL players in its data, most of them contracted to ECHL and SPHL clubs. From the next phases (December to January) the ECHL and SPHL get their own pipelines, and the junior, European, Russian and British leagues are being re-onboarded for 2026-27.</p>
 
   <div class="league-grid">
     <a href="data-sources.html#NHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇦🇺🇸</div>
       <div class="league-tile-name">NHL</div>
-      <div class="league-tile-leagues">~880 players</div>
+      
+      <div class="league-tile-status cur">Current 2026-27</div>
     </a>
     <a href="data-sources.html#AHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇦🇺🇸</div>
       <div class="league-tile-name">AHL</div>
-      <div class="league-tile-leagues">~2,000 players</div>
+      
+      <div class="league-tile-status cur">Current 2026-27</div>
     </a>
     <a href="data-sources.html#ECHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇺🇸</div>
       <div class="league-tile-name">ECHL</div>
-      <div class="league-tile-leagues">~570 players · NEW</div>
+      
+      <div class="league-tile-status next">Next phase · Dec–Jan</div>
     </a>
     <a href="data-sources.html#SPHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇺🇸</div>
       <div class="league-tile-name">SPHL</div>
-      <div class="league-tile-leagues">~230 players · NEW</div>
+      
+      <div class="league-tile-status next">Next phase · Dec–Jan</div>
     </a>
     <a href="data-sources.html#SWE" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇸🇪</div>
       <div class="league-tile-name">Sweden</div>
       <div class="league-tile-leagues">SHL · HA</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#FIN" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇫🇮</div>
       <div class="league-tile-name">Finland</div>
       <div class="league-tile-leagues">Liiga · Mestis</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#GER" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇩🇪</div>
       <div class="league-tile-name">Germany</div>
       <div class="league-tile-leagues">DEL · DEL2</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#CZE" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇿</div>
       <div class="league-tile-name">Czechia</div>
       <div class="league-tile-leagues">Extraliga · MAXA</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#SUI" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇭</div>
       <div class="league-tile-name">Switzerland</div>
       <div class="league-tile-leagues">NL · SL</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#SVK" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇸🇰</div>
       <div class="league-tile-name">Slovakia</div>
       <div class="league-tile-leagues">Extraliga · 1. liga</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#RUS" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇷🇺</div>
       <div class="league-tile-name">Russia</div>
       <div class="league-tile-leagues">KHL · VHL</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
+    </a>
+    <a href="data-sources.html" class="league-tile" style="text-decoration:none">
+      <div class="league-tile-flag">🇬🇧</div>
+      <div class="league-tile-name">Great Britain</div>
+      <div class="league-tile-leagues">EIHL · NIHL</div>
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#OHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇦</div>
       <div class="league-tile-name">OHL</div>
-      <div class="league-tile-leagues">CHL · ~500 players</div>
+      
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#WHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇦</div>
       <div class="league-tile-name">WHL</div>
-      <div class="league-tile-leagues">CHL · ~575 players</div>
+      
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#QMJHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇨🇦</div>
       <div class="league-tile-name">QMJHL</div>
-      <div class="league-tile-leagues">CHL · ~470 players</div>
+      
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#NCAA" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇺🇸</div>
       <div class="league-tile-name">NCAA</div>
-      <div class="league-tile-leagues">D-I · ~1,500 players</div>
+      
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#USHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇺🇸</div>
       <div class="league-tile-name">USHL</div>
-      <div class="league-tile-leagues">~445 players</div>
+      
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
     <a href="data-sources.html#NAHL" class="league-tile" style="text-decoration:none">
       <div class="league-tile-flag">🇺🇸</div>
       <div class="league-tile-name">NAHL</div>
-      <div class="league-tile-leagues">~770 players</div>
+      
+      <div class="league-tile-status re">Re-onboarding 2026-27</div>
     </a>
   </div>
 </section>
@@ -653,7 +786,7 @@
 <section>
   <div class="section-label">About</div>
   <h2>Honest about how this is built</h2>
-  <p>This project uses substantial AI assistance — originally ChatGPT, currently Claude (Anthropic). The AI does the implementation work for the modeling, scripting, and documentation. The human (xECK29x) provides hockey expertise, oversight, validation, and direction throughout.</p>
+  <p>This project uses substantial AI assistance: originally ChatGPT, now Claude (Anthropic). Today the work is split across several Claude sessions, each owning one part: the modeling, matching players to EliteProspects, reading the game's own code, and this documentation. The human (xECK29x) provides the hockey expertise, sets the direction, reviews every release and makes the calls.</p>
 
   <p>That setup matters for two reasons. First, the AI is a powerful tool but it requires deep domain knowledge to guide — without hockey instincts informing every decision, you get reasonable-looking nonsense. Second, transparency is part of the contract with the community: the methodology is auditable precisely because the documentation exists.</p>
 
