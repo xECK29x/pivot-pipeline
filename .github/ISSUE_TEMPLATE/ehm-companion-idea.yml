@@ -1,0 +1,28 @@
+name: EHM Companion idea
+description: Something you'd like EHM Companion to show or do.
+title: "[Companion idea] "
+labels: ["ehm-companion", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check each feature's known limits on the [EHM Companion page](https://xeck29x.github.io/pivot-pipeline/ehm-companion.html) first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to do?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where would you look for it?
+      placeholder: "For example: the home page, a player's card, Live, Edit"
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it in EHM today?
+  - type: textarea
+    id: else
+    attributes:
+      label: Anything else

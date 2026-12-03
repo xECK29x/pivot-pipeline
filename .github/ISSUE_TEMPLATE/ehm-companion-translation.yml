@@ -1,0 +1,49 @@
+name: EHM Companion wording or translation
+description: Suggest better wording for a sentence in EHM Companion, in French or in English.
+title: "[Companion wording] "
+labels: ["ehm-companion", "translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One report can hold several sentences from the same page.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Français (Canada)
+        - English
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: The page
+      description: Where the sentence appears.
+      placeholder: "For example: a club's page, Contracts tab"
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence
+      description: Copy it exactly as it appears on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Your suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why (optional)
+  - type: textarea
+    id: build-info
+    attributes:
+      label: BUILD_INFO.txt (optional)
+      description: The contents of BUILD_INFO.txt, beside EHMCompanion.exe.
+      render: text
