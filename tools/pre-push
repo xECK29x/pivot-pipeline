@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# pre-push: refuse any push whose added or changed files fail the public-text scan or contain a known secret.
+# Install: cp tools/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+set -uo pipefail
+zero=0000000000000000000000000000000000000000
+fail=0
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$zero" ] && continue                      # a branch deletion pushes no content
+  if [ "$rsha" = "$zero" ]; then base=$(git merge-base "$lsha" origin/main 2>/dev/null || true); else base="$rsha"; fi
+  if [ -n "$base" ]; then files=$(git diff --name-only --diff-filter=ACMR "$base" "$lsha"); else files=$(git ls-tree -r --name-only "$lsha"); fi
+  tmp=$(mktemp -d); scan="$tmp/.scan.py"
+  git show "$lsha:tools/site_scan.py" > "$scan" 2>/dev/null || { echo "pre-push: no tools/site_scan.py in the pushed commit; refusing"; fail=1; rm -rf "$tmp"; continue; }
+  list=()
+  for f in $files; do
+    case "$f" in tools/site_scan.py|tools/pre-push) continue ;; esac
+    mkdir -p "$tmp/files/$(dirname "$f")"; git show "$lsha:$f" > "$tmp/files/$f" 2>/dev/null && list+=("$f")
+  done
+  if [ ${#list[@]} -gt 0 ]; then
+    ( cd "$tmp/files" && python3 -I "$scan" "${list[@]}" ) || fail=1
+    KMT="${KM_TOOLS:-$HOME/EHMReRatesData/knowledge/tools}"
+    if [ -f "$KMT/secret_lib.py" ]; then
+      python3 -I - "$KMT" "$tmp/files" "${list[@]}" <<'PY' || fail=1
+import sys, os
+sys.path.insert(0, sys.argv[1]); from secret_lib import load_known
+known = load_known(); root = sys.argv[2]; bad = 0
+for f in sys.argv[3:]:
+    data = open(os.path.join(root, f), 'rb').read()
+    if any(k.encode() in data for k in known): print(f"FAIL {f}: known secret literal"); bad += 1
+print(f"known-literal check: {len(sys.argv)-3} file(s), {bad} FAIL ({len(known)} literals loaded)")
+sys.exit(1 if bad else 0)
+PY
+    else echo "pre-push: KM secret_lib not found at $KMT; refusing (the known-literal check cannot run)"; fail=1; fi
+  else echo "pre-push: $rref: no added or changed files to scan"; fi
+  rm -rf "$tmp"
+done
+if [ "$fail" -ne 0 ]; then echo "pre-push: REFUSED by the public-text scan"; exit 1; fi
+echo "pre-push: public-text scan clean"
