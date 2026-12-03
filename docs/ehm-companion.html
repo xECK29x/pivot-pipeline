@@ -451,7 +451,7 @@
 <section id="why">
   <div class="section-label">Why it exists</div>
   <h2>Your save knows more than the game shows</h2>
-  <p>EHM keeps a huge amount of detail in every save that you never get to see. EHM Companion opens it up. The Save side shows every player, club and league in your world, with history across seasons and statistics the game keeps but doesn't show. The Game side shows the game you have open right now.</p>
+  <p>EHM keeps a huge amount of detail in every save that you never get to see. EHM Companion opens it up. The Save side shows every player, club and league in your world, with history across seasons and statistics the game keeps but doesn't show. The Game side shows the game you have open right now, and lets you edit it.</p>
   <p>It's built by the team behind the Pivot database for EHM players who want to know their world better: single-player managers digging into their career, and online league hosts who want to share their league with everyone in it. It runs on your own computer, never changes a save on its own, and plays by the game's rules for what each manager is allowed to see.</p>
 </section>
 
@@ -475,7 +475,7 @@
     <div class="side game">
       <div class="side-kicker">Game side</div>
       <h3>Reads the game while it's running</h3>
-      <p>Game side reads the same world from EHM while it's running, as it stands today. It only reads.</p>
+      <p>Game side reads the same world from EHM while it's running, as it stands today. It only reads, unless you choose to edit.</p>
     </div>
     <div class="side cant">
       <div class="side-kicker">Out of reach</div>
@@ -586,13 +586,20 @@
       
       <div class="meta"><div><strong>Where:</strong> player, club and league pages while EHM is running.</div><div><strong>Known limits:</strong> only when the running game is the one your saves came from. The top bar says so.</div></div>
     </article>
+    <article class="feature game" id="edit">
+      <h4>Edit the running game <span class="badge">Experimental</span></h4>
+      <div class="warn">Back up your save before editing; an edit lasts only if you save in EHM.</div>
+      <p>Change players, staff, league rules, club details, colours and affiliations, and swap clubs between divisions. Every edit shows a preview first, and most can be undone.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Edit; the edit buttons on Live cards.</div><div><strong>Known limits:</strong> some values can't be undone, contract extensions can't be edited yet, and many values have been tried on only one example of their kind. Pause the game before editing. After swapping divisions or affiliates, save and reload. Host edits need the commissioner's confirmation.</div></div>
+    </article>
   </div>
 
   <div class="group-head"><h3>Both sides</h3><span>Online leagues, sharing and languages</span></div>
   <div class="features">
     <article class="feature both" id="online">
       <h4>Online leagues and Commissioner mode</h4>
-      <p>In an online league you see what the game shows you, and no more. If you host, Commissioner mode lets you choose what else to show (CA and PA, attributes, hidden attributes).</p>
+      <p>In an online league you see what the game shows you, and no more. If you host, Commissioner mode lets you choose what else to show (CA and PA, attributes, hidden attributes) and turn on editing, with every edit logged.</p>
       
       <div class="meta"><div><strong>Where:</strong> the EHM Companion window (Commissioner mode); a marker on every page.</div><div><strong>Known limits:</strong> in a league you joined, EHM keeps the league on the host's computer, so there's nothing to read.</div></div>
     </article>
@@ -600,7 +607,7 @@
       <h4>Share an export</h4>
       <p>Hosts can export the dashboard as a folder of pages that opens in any browser, with no install needed. It holds only what you've chosen to show.</p>
       
-      <div class="meta"><div><strong>Where:</strong> the EHM Companion window (Export dashboard…).</div><div><strong>Known limits:</strong> no Live, draft pool or search in the export, and initials instead of crests and portraits.</div></div>
+      <div class="meta"><div><strong>Where:</strong> the EHM Companion window (Export dashboard…).</div><div><strong>Known limits:</strong> no Live, Edit, draft pool or search in the export, and initials instead of crests and portraits.</div></div>
     </article>
     <article class="feature both" id="languages">
       <h4>Languages</h4>
