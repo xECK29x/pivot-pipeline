@@ -1,0 +1,35 @@
+name: EHM Companion problem
+description: Something wrong in EHM Companion, or a save it can't read.
+title: "[Companion] "
+labels: ["ehm-companion", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't attach saved games, and remove any personal folder paths or names from what you paste.
+  - type: textarea
+    id: build-info
+    attributes:
+      label: BUILD_INFO.txt
+      description: Open BUILD_INFO.txt, beside EHMCompanion.exe, and paste everything in it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead. Include any message the window or the page showed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, step by step, so we can make it happen again.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
