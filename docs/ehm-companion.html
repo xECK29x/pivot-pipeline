@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHM Companion — Pivot Pipeline</title>
+<meta name="description" content="EHM Companion for Eastside Hockey Manager: your saved games as a dashboard in your browser, and the game you have open right now.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg-deep: #0a0e17;
+    --bg-surface: #111827;
+    --bg-card: #1a2236;
+    --bg-elevated: #1f2a42;
+    --border: #2a3654;
+    --text-primary: #e8ecf4;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --accent-red: #ef4444;
+    --gradient-hero: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a1033 100%);
+    --gradient-accent: linear-gradient(135deg, #3b82f6, #06b6d4);
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-body: 'Source Serif 4', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 2rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 1.05rem; color: var(--text-primary);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .nav-brand .logo {
+    width: 32px; height: 32px;
+    background: var(--gradient-accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.9rem; color: white;
+  }
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-display);
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--text-muted);
+    padding: 0.4rem 0.85rem; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--text-primary); background: var(--bg-card);
+    text-decoration: none;
+  }
+  .nav-github {
+    background: var(--bg-card);
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border);
+  }
+
+  .hero {
+    background: var(--gradient-hero);
+    padding: 6rem 2rem 5rem;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 40%, rgba(59,130,246,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(6,182,212,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(139,92,246,0.06) 0%, transparent 50%);
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem; color: var(--accent-cyan);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 2px;
+    background: var(--gradient-accent);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #e8ecf4 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+  .hero-subtitle {
+    font-size: 1.2rem; line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 680px; margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem; max-width: 800px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 700;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--gradient-accent);
+    color: white !important;
+    padding: 0.85rem 1.5rem; border-radius: 8px;
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 0.95rem;
+    transition: all 0.2s; text-decoration: none !important;
+    box-shadow: 0 4px 24px rgba(59,130,246,0.25);
+  }
+  .hero-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 32px rgba(59,130,246,0.4);
+  }
+  .hero-cta-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--bg-card);
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border);
+    padding: 0.85rem 1.5rem; border-radius: 8px;
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 0.95rem;
+    margin-left: 0.75rem;
+    text-decoration: none !important;
+    transition: all 0.2s;
+  }
+  .hero-cta-secondary:hover {
+    border-color: var(--accent-blue);
+  }
+
+  .content {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 2rem;
+  }
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid rgba(42,54,84,0.5);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    color: var(--accent-cyan); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 2px;
+    background: var(--accent-cyan);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 2.25rem; font-weight: 700;
+    margin-bottom: 1.5rem; line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 600;
+    margin: 1.5rem 0 0.75rem;
+  }
+  p { margin-bottom: 1rem; color: var(--text-secondary); }
+  strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Doc cards */
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .doc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem; text-decoration: none;
+    color: inherit; transition: all 0.25s;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .doc-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient-accent);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .doc-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    text-decoration: none;
+  }
+  .doc-card:hover::before { opacity: 1; }
+  .doc-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .doc-card-icon.blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+  .doc-card-icon.cyan { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+  .doc-card-icon.emerald { background: rgba(16,185,129,0.15); color: var(--accent-emerald); }
+  .doc-card-icon.amber { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+  .doc-card-icon.purple { background: rgba(139,92,246,0.15); color: var(--accent-purple); }
+  .doc-card-icon.pink { background: rgba(236,72,153,0.15); color: var(--accent-pink); }
+  .doc-card-title {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 1.15rem;
+    color: var(--text-primary); margin-bottom: 0.5rem;
+  }
+  .doc-card-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem; line-height: 1.6;
+    flex: 1; margin-bottom: 1rem;
+  }
+  .doc-card-arrow {
+    font-family: var(--font-display);
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--accent-blue);
+    margin-top: auto;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .doc-card-status {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem; font-weight: 700;
+    padding: 3px 8px; border-radius: 20px;
+    background: rgba(16,185,129,0.12);
+    color: var(--accent-emerald);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .doc-card-status.coming {
+    background: rgba(245,158,11,0.12);
+    color: var(--accent-amber);
+  }
+
+  /* League grid */
+  .league-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem; margin-top: 2rem;
+  }
+  .league-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    transition: all 0.2s;
+  }
+  .league-tile:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-1px);
+  }
+  .league-tile-flag {
+    font-size: 1.4rem; margin-bottom: 0.4rem;
+  }
+  .league-tile-name {
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 0.85rem;
+    color: var(--text-primary);
+  }
+  .league-tile-leagues {
+    font-family: var(--font-mono);
+    font-size: 0.7rem; color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .league-tile-status{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.04em;margin-top:.35rem;padding:.1rem .4rem;border-radius:999px;display:inline-block;border:1px solid var(--border);color:var(--text-muted)}
+  .league-tile-status.cur{color:var(--accent-emerald);border-color:rgba(16,185,129,.45)}
+  .league-tile-status.next{color:var(--accent-amber);border-color:rgba(245,158,11,.45)}
+  /* Release timeline */
+  .release-list {
+    margin-top: 2rem;
+    border-left: 2px solid var(--border);
+    padding-left: 1.5rem;
+  }
+  .release-item {
+    margin-bottom: 1.5rem; position: relative;
+  }
+  .release-item::before {
+    content: ''; position: absolute;
+    left: -1.85rem; top: 0.4rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    border: 2px solid var(--accent-blue);
+  }
+  .release-item.current::before {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    box-shadow: 0 0 0 4px rgba(16,185,129,0.15);
+  }
+  .release-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem; color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .release-title {
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 1rem;
+    margin: 0.2rem 0;
+  }
+  .release-summary {
+    color: var(--text-secondary); font-size: 0.9rem;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    color: var(--text-muted); font-size: 0.85rem;
+    text-align: center;
+  }
+  footer a { color: var(--text-secondary); }
+
+  @media (max-width: 768px) {
+    .nav-links a:not(.nav-github) { display: none; }
+    .hero { padding: 4rem 1.5rem 3rem; }
+    .content { padding: 0 1.5rem; }
+    section { padding: 3rem 0; }
+    .hero-cta-secondary { margin-left: 0; margin-top: 0.75rem; display: inline-flex; }
+  }
+</style>
+<style>
+  .hero-note{margin-top:1.4rem;font-family:var(--font-display);font-size:.9rem;color:var(--text-muted)}
+  .hero-clip{margin-top:2.2rem}
+  .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2rem;align-items:start}
+  .side{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.4rem}
+  .side h3{font-family:var(--font-display);font-size:1.15rem;margin:0 0 .6rem;color:var(--text-primary)}
+  .side p,.side li{color:var(--text-secondary);font-size:.97rem;line-height:1.6}
+  .side ul{padding-left:1.1rem;margin-top:.4rem}
+  .side li{margin-bottom:.3rem}
+  .side.save{border-top:3px solid var(--accent-blue)}
+  .side.game{border-top:3px solid var(--accent-emerald)}
+  .side.cant{border-top:3px solid var(--accent-amber)}
+  .side-kicker{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-cyan);margin-bottom:.35rem}
+  .group-head{display:flex;align-items:baseline;gap:.8rem;margin:2.6rem 0 0;flex-wrap:wrap}
+  .group-head h3{font-family:var(--font-display);font-size:1.35rem;margin:0;color:var(--text-primary)}
+  .group-head span{color:var(--text-muted);font-size:.95rem}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:1.2rem;align-items:start}
+  .feature{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.35rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;scroll-margin-top:84px}
+  .feature h4{font-family:var(--font-display);font-size:1.1rem;margin:0;color:var(--text-primary);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .feature p{margin:0;color:var(--text-secondary);font-size:.97rem;line-height:1.6}
+  .feature .meta{border-top:1px solid var(--border);padding-top:.6rem;margin-top:.15rem;display:flex;flex-direction:column;gap:.3rem}
+  .feature .meta div{font-size:.86rem;line-height:1.5;color:var(--text-muted)}
+  .feature .meta strong{font-family:var(--font-display);font-weight:600;color:var(--text-secondary)}
+  .feature.save{border-left:3px solid var(--accent-blue)}
+  .feature.game{border-left:3px solid var(--accent-emerald)}
+  .feature.both{border-left:3px solid var(--accent-purple)}
+  .badge{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--accent-amber);color:var(--accent-amber)}
+  .warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);border-radius:8px;padding:.55rem .7rem;color:var(--text-primary);font-size:.9rem;line-height:1.5}
+  .clip{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--bg-elevated);aspect-ratio:16/10}
+  .clip video,.clip img{display:block;width:100%;height:100%;object-fit:cover}
+  .plain-list{padding-left:1.3rem;margin-top:1rem;color:var(--text-secondary)}
+  .plain-list li{margin-bottom:.45rem}
+  @media (max-width:768px){.features,.sides{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="./" class="nav-brand">
+      <div class="logo">P</div>
+      <span>Pivot Pipeline</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">Why</a></li>
+      <li><a href="#reads">What it reads</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="./">Home</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">EHM Companion · Version 1.1</div>
+    <h1>See everything<br>your world keeps.</h1>
+    <p class="hero-subtitle">
+      EHM Companion is a Windows tool for Eastside Hockey Manager. The Save side turns your saved games into a dashboard you open in your web browser. The Game side shows the game you have open right now. It runs on your own computer.
+    </p>
+    <div>
+      <a href="#features" class="hero-cta">See the features →</a>
+      <a href="#why" class="hero-cta-secondary">Why it exists</a>
+    </div>
+    <p class="hero-note">The download and the install guide are published here with the release.</p>
+    
+  </div>
+</header>
+
+<div class="content">
+
+<section id="why">
+  <div class="section-label">Why it exists</div>
+  <h2>Your save knows more than the game shows</h2>
+  <p>EHM keeps a huge amount of detail in every save that you never get to see. EHM Companion opens it up. The Save side shows every player, club and league in your world, with history across seasons and statistics the game keeps but doesn't show. The Game side shows the game you have open right now.</p>
+  <p>It's built by the team behind the Pivot database for EHM players who want to know their world better: single-player managers digging into their career, and online league hosts who want to share their league with everyone in it. It runs on your own computer, never changes a save on its own, and plays by the game's rules for what each manager is allowed to see.</p>
+</section>
+
+<section id="reads">
+  <div class="section-label">One product, two sides</div>
+  <h2>What it reads, and what it can't know</h2>
+  <div class="sides">
+    <div class="side save">
+      <div class="side-kicker">Save side</div>
+      <h3>Reads your saved games</h3>
+      <ul>
+        <li>every player, staff member, club and league;</li>
+        <li>attributes and abilities;</li>
+        <li>contracts, wages and club finances;</li>
+        <li>careers and season history;</li>
+        <li>drafts and draft rankings;</li>
+        <li>schedules, results and standings;</li>
+        <li>the game records EHM keeps, which give the additional statistics.</li>
+      </ul>
+    </div>
+    <div class="side game">
+      <div class="side-kicker">Game side</div>
+      <h3>Reads the game while it's running</h3>
+      <p>Game side reads the same world from EHM while it's running, as it stands today. It only reads.</p>
+    </div>
+    <div class="side cant">
+      <div class="side-kicker">Out of reach</div>
+      <h3>What it can't know</h3>
+      <ul>
+        <li>Anything after your last save, on the Save side. Open EHM and the Game side shows today.</li>
+        <li>Shot locations, play-by-play, line shifts, and anything built from them (shot maps, expected goals and the like). EHM doesn't keep them after a game.</li>
+        <li>Match commentary and the game's own report wording. EHM writes those on the spot and doesn't keep them.</li>
+        <li>A league you joined online: it lives on the host's computer.</li>
+        <li>Anything another manager has worked out for themselves, such as other clubs' scouting.</li>
+        <li>Exact hidden values in an online league, unless the host chooses to show them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-label">Features</div>
+  <h2>What's in version 1.1</h2>
+  <p>Each card says where to find the feature and what it can't do yet.</p>
+
+  <div class="group-head"><h3>Save side</h3><span>From your saved games</span></div>
+  <div class="features">
+    <article class="feature save" id="build">
+      <h4>Build your dashboard</h4>
+      <p>Pick your saved games and EHM Companion turns them into a dashboard you open in your web browser. Everything stays on your computer, and your saves are never changed.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> the EHM Companion window (Build dashboard).</div><div><strong>Known limits:</strong> saves from one game at a time. A big world takes a while to read the first time, and the window shows an estimate first.</div></div>
+    </article>
+    <article class="feature save" id="home">
+      <h4>Home</h4>
+      <p>Your club at a glance: your seat, form and standing, payroll, and contracts running out soon.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Home.</div><div><strong>Known limits:</strong> form dots tell wins, losses and overtime apart by colour only. A trial contract can count differently from the game.</div></div>
+    </article>
+    <article class="feature save" id="player-cards">
+      <h4>Player cards</h4>
+      <p>Attributes, career and season totals, contract and wages, injuries, ice time and per-60 figures, and the scouting report, all on one card. See where a player ranks against his peers, season by season.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> any player.</div><div><strong>Known limits:</strong> career totals can leave out some early youth seasons. The current season shows in some tabs only after it rolls over on July 1.</div></div>
+    </article>
+    <article class="feature save" id="staff-cards">
+      <h4>Staff cards</h4>
+      <p>Coaches, scouts and front-office staff get a card built like the player card.</p>
+      <div class="meta"><div><strong>Where:</strong> any staff member.</div><div><strong>Known limits:</strong> the full Staff list is slow to open in very large worlds.</div></div>
+    </article>
+    <article class="feature save" id="clubs-leagues">
+      <h4>Club and league pages</h4>
+      <p>Rosters, injured reserve, contracts, payroll and cap space for every club. Standings, leaders and rules for every league.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> any club; any league.</div><div><strong>Known limits:</strong> Waiver Eligible isn't shown.</div></div>
+    </article>
+    <article class="feature save" id="lists">
+      <h4>Lists and search</h4>
+      <p>Filter players, clubs, leagues and staff by league, club, position, nation, age and more. Press / anywhere to search.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Players, Clubs, Leagues, Staff; the search bar.</div><div><strong>Known limits:</strong> names starting with an accented letter sort after Z. Search can lag in very large worlds.</div></div>
+    </article>
+    <article class="feature save" id="organisation">
+      <h4>Organisation view</h4>
+      <p>Your whole organisation's depth, plotted by age and ability.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Organisation.</div><div><strong>Known limits:</strong> none known.</div></div>
+    </article>
+    <article class="feature save" id="drafts">
+      <h4>Drafts and the ISS rankings</h4>
+      <p>Every draft class and the draft pool, with the ISS draft rankings by draft year. Export the rankings to share with your league.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Drafts.</div><div><strong>Known limits:</strong> none known.</div></div>
+    </article>
+    <article class="feature save" id="stats">
+      <h4>Additional statistics</h4>
+      <p>Hits, faceoffs, ice time and more, from the games kept in your saves.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Stats; the link on a player card.</div><div><strong>Known limits:</strong> games played since your last save aren't counted.</div></div>
+    </article>
+    <article class="feature save" id="trends">
+      <h4>Trends across seasons</h4>
+      <p>Build from several saves of one game to see players and clubs change season to season.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> player and club pages (season ladder).</div><div><strong>Known limits:</strong> a player with two clubs in one season may list them in a different order from the game's History tab.</div></div>
+    </article>
+    <article class="feature save" id="shortlists">
+      <h4>Shortlists</h4>
+      <p>Star players and staff to keep them on a shortlist, and compare them side by side.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> Shortlists; the star on lists and cards.</div><div><strong>Known limits:</strong> the stars are small to click.</div></div>
+    </article>
+    <article class="feature save" id="stars">
+      <h4>Stars or exact values</h4>
+      <p>Show ability as stars, the way EHM does, or switch to the exact values.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> the Stars/Exact switch in the top bar.</div><div><strong>Known limits:</strong> in an online league, exact values and our stars are hidden (see <a href="#online">Online leagues and Commissioner mode</a>).</div></div>
+    </article>
+  </div>
+
+  <div class="group-head"><h3>Game side</h3><span>While EHM is running</span></div>
+  <div class="features">
+    <article class="feature game" id="live">
+      <h4>Live</h4>
+      <p>The game you have open in EHM, as it stands today: players, clubs, staff, unsigned players, standings, results and playoffs. See what's changed since your last save.</p>
+      
+            <div class="meta"><div><strong>Where:</strong> Live.</div><div><strong>Known limits:</strong> Live's date can be up to a day behind the game's. While EHM is loading a save, a page can show an error instead of waiting.</div></div>
+    </article>
+    <article class="feature game" id="together">
+      <h4>Save and Game together</h4>
+      <p>Today's game with your saved history behind it, on the same pages.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> player, club and league pages while EHM is running.</div><div><strong>Known limits:</strong> only when the running game is the one your saves came from. The top bar says so.</div></div>
+    </article>
+  </div>
+
+  <div class="group-head"><h3>Both sides</h3><span>Online leagues, sharing and languages</span></div>
+  <div class="features">
+    <article class="feature both" id="online">
+      <h4>Online leagues and Commissioner mode</h4>
+      <p>In an online league you see what the game shows you, and no more. If you host, Commissioner mode lets you choose what else to show (CA and PA, attributes, hidden attributes).</p>
+      
+      <div class="meta"><div><strong>Where:</strong> the EHM Companion window (Commissioner mode); a marker on every page.</div><div><strong>Known limits:</strong> in a league you joined, EHM keeps the league on the host's computer, so there's nothing to read.</div></div>
+    </article>
+    <article class="feature both" id="export">
+      <h4>Share an export</h4>
+      <p>Hosts can export the dashboard as a folder of pages that opens in any browser, with no install needed. It holds only what you've chosen to show.</p>
+      
+      <div class="meta"><div><strong>Where:</strong> the EHM Companion window (Export dashboard…).</div><div><strong>Known limits:</strong> no Live, draft pool or search in the export, and initials instead of crests and portraits.</div></div>
+    </article>
+    <article class="feature both" id="languages">
+      <h4>Languages</h4>
+      <p>English, and a first French draft (Français (Canada)).</p>
+      
+      <div class="meta"><div><strong>Where:</strong> the language box in the top bar.</div><div><strong>Known limits:</strong> the French hasn't been reviewed, and a few lines still show in English.</div></div>
+    </article>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>
+    <strong>Pivot Pipeline</strong> — EHM Companion<br>
+    Maintained by <a href="https://github.com/xECK29x">xECK29x</a> · Built with Claude (Anthropic)<br>
+    <a href="./">Documentation home</a> · <a href="https://github.com/xECK29x/pivot-pipeline">View on GitHub</a>
+  </p>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(fig){
+    var d = fig.dataset, v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.loop = true; v.preload = 'none';
+    if (d.poster) v.poster = d.poster;
+    if (reduce) { v.controls = true; } else { v.autoplay = true; }
+    v.setAttribute('aria-label', d.alt || '');
+    [['webm','video/webm'],['mp4','video/mp4']].forEach(function(t){
+      if (d[t[0]]) { var s = document.createElement('source'); s.src = d[t[0]]; s.type = t[1]; v.appendChild(s); }
+    });
+    v.addEventListener('error', fallback, true);
+    function fallback(){ if (!d.gif) return; var i = document.createElement('img'); i.src = d.gif; i.alt = d.alt || ''; i.loading = 'lazy'; fig.replaceChildren(i); }
+    if (!v.canPlayType('video/webm') && !v.canPlayType('video/mp4')) { fallback(); return; }
+    fig.replaceChildren(v);
+    if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  var figs = document.querySelectorAll('figure.clip[data-webm],figure.clip[data-mp4],figure.clip[data-gif]');
+  if (!('IntersectionObserver' in window)) { figs.forEach(load); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } });
+  }, {rootMargin: '300px 0px'});
+  figs.forEach(function(f){ io.observe(f); });
+})();
+</script>
+</body>
+</html>
