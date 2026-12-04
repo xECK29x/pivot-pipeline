@@ -6,13 +6,31 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. Please don't attach saved games, and remove any personal folder paths or names from what you paste.
+        Issues are public. Before you attach a screenshot or a bug report zip, check it for your name or folders on your computer. Please don't attach a saved game here; we'll ask if we need one.
   - type: textarea
     id: build-info
     attributes:
       label: BUILD_INFO.txt
       description: Open BUILD_INFO.txt, beside EHMCompanion.exe, and paste everything in it.
       render: text
+    validations:
+      required: true
+  - type: input
+    id: ehm-version
+    attributes:
+      label: EHM version and build
+      description: EHM shows it in the game's Preferences or on its start screen.
+      placeholder: "For example: 1.5.0b1669120"
+    validations:
+      required: true
+  - type: dropdown
+    id: compress-off
+    attributes:
+      label: Is Compress saved games off in EHM's Preferences?
+      description: EHM Companion can't open compressed saves.
+      options:
+        - "Yes"
+        - "No"
     validations:
       required: true
   - type: textarea
