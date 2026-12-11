@@ -36,6 +36,9 @@ sys.exit(1 if bad else 0)
 PY
     else echo "pre-push: KM secret_lib not found at $KMT; refusing (the known-literal check cannot run)"; fail=1; fi
   else echo "pre-push: $rref: no added or changed files to scan"; fi
+  # the private publish guard, over every file of the pushed commit; no guard, no push
+  python3 -I "$HOME/EHMReRatesData/knowledge/tools/ehm_guard_run.py" \
+    --tree "$(git rev-parse --show-toplevel)" --ref "$lsha" || fail=1
   rm -rf "$tmp"
 done
 if [ "$fail" -ne 0 ]; then echo "pre-push: REFUSED by the public-text scan"; exit 1; fi
