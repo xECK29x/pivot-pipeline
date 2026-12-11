@@ -18,6 +18,11 @@ while read -r lref lsha rref rsha; do
   if [ ${#list[@]} -gt 0 ]; then
     ( cd "$tmp/files" && python3 -I "$scan" "${list[@]}" ) || fail=1
     KMT="${KM_TOOLS:-$HOME/EHMReRatesData/knowledge/tools}"
+    if [ -f "$KMT/ehm_string_check.py" ]; then            # no EHM in-game text word for word
+      python3 -I "$KMT/ehm_string_check.py" --root "$tmp/files" "${list[@]}" || fail=1
+    else
+      echo "pre-push: EHM text check not found; refusing"; fail=1
+    fi
     if [ -f "$KMT/secret_lib.py" ]; then
       python3 -I - "$KMT" "$tmp/files" "${list[@]}" <<'PY' || fail=1
 import sys, os
