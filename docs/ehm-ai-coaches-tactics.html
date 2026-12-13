@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Eastside Hockey Manager&#x27;s computer-run coaches pick a tactic before each game, what they change during it, and which coach ratings matter.">
+<title>EHM AI Coaches and Tactics Explained</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#15222c; --muted:#55636e; --line:#d5dde3; --accent:#0a6a8f; --accent-soft:#e2f0f6;
+  --ok:#1f6b45; --ok-bg:#dff1e6; --code:#7a5200; --code-bg:#f8ebcc; --unk:#5a4a7d; --unk-bg:#e9e3f4;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif; --font-data:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark }
+html{-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.page{max-width:54rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:1rem}
+.page>*{min-width:0;margin:0}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;text-wrap:balance}
+.lede{color:var(--muted);max-width:65ch}
+h2{font-family:var(--font-display);font-weight:600;font-size:1.45rem;line-height:1.25;text-wrap:balance;padding-top:1.6rem;border-top:1px solid var(--line);margin-top:1.2rem}
+h3{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-top:.6rem}
+p,li{max-width:68ch}
+ul,ol{padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
+.toc h2{border:0;padding:0;margin:0 0 .5rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--font-body);font-weight:600}
+.toc ol{columns:2;column-gap:2rem;display:block}.toc li{margin-bottom:.25rem;break-inside:avoid}
+@media (max-width:560px){.toc ol{columns:1}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .75rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;letter-spacing:.03em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.08rem .5rem;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.code{background:var(--code-bg);color:var(--code)}.pill.unk{background:var(--unk-bg);color:var(--unk)}
+.formula{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.8rem 1rem;font-family:var(--font-data);font-size:.92rem;max-width:none;overflow-wrap:anywhere}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:.6rem}
+.calc>*{margin:0;min-width:0}.calc h3{margin:0}
+.calc-note{color:var(--muted);font-size:.92rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+.presets button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.calc-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;color:var(--muted);font-weight:500}
+.calc-grid input{font:inherit;font-family:var(--font-data);font-size:1rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.calc-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;max-width:none}
+.calc-k{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#c-out{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-sub{color:var(--muted);font-size:.9rem}
+.chart-wrap{overflow-x:auto}#c-chart{width:100%;min-width:320px;height:auto;display:block}
+.foot{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+
+.quote{margin:0;border-left:3px solid var(--line);padding:.6rem 1rem;color:var(--muted);background:var(--surface);border-radius:0 6px 6px 0;max-width:68ch}
+.sheet input,.sheet select{font:inherit;font-size:.9rem;padding:.35rem .45rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:7rem;box-sizing:border-box}
+.sheet input[type=number]{font-family:var(--font-data)}
+.sheet td{vertical-align:middle}
+.sheet .num{font-family:var(--font-data);white-space:nowrap}
+.sheet button,.addrow{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sheet button:hover,.addrow:hover{border-color:var(--accent)}
+.results{display:flex;flex-direction:column;gap:.4rem}
+.big{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.over{color:#b3261e}
+:root[data-theme="dark"] .over{color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .over{color:#ff8a80}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw{position:relative}
+.sheet select{min-width:10.5rem}
+.sheet th,.sheet td{padding:.45rem .35rem}
+.sheet input[type=text]{min-width:6.5rem}
+.sheet input[type=number]{min-width:6.5rem}
+
+</style>
+</head>
+<body>
+<main class="page">
+<h1>How EHM's AI coaches choose and run tactics</h1>
+<p class="lede"><em>Version 1.0, 12 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.</em></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">The short version</a></li><li><a href="#s-2-full-detail-leagues-and-background-leagues">Full-detail leagues and background leagues</a></li><li><a href="#s-3-what-drives-the-pick">What drives the pick</a></li><li><a href="#s-4-what-a-coach-prefers-and-what-we-saw">What a coach prefers, and what we saw</a></li><li><a href="#s-5-during-a-game">During a game</a></li><li><a href="#s-6-physical-play-and-free-roles">Physical play and free roles</a></li><li><a href="#s-7-across-a-season">Across a season</a></li><li><a href="#s-8-does-tactical-knowledge-make-a-tactic-work-better">Does Tactical Knowledge make a tactic work better?</a></li><li><a href="#s-9-what-this-means-in-play">What this means in play</a></li><li><a href="#s-10-what-is-still-open">What is still open</a></li><li><a href="#s-what-i-left-out-on-purpose">What I left out on purpose</a></li></ol></nav>
+<p>This page explains how Eastside Hockey Manager's computer-run coaches pick a tactic before a game, what they change during it, and what does and does not affect their choices. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.</p>
+<h2 id="s-how-to-read-this">How to read this</h2>
+<p>Every statement carries one label.</p>
+<div class="tw"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="pill ok">Tested</span></td><td>We checked it in a running game.</td></tr><tr><td><span class="pill code">From the game's code</span></td><td>Read from the game's program logic. It has not been separately confirmed in game.</td></tr><tr><td><span class="pill unk">Not known</span></td><td>We could not settle it. Where we have a reading, it is given as our reading, not a fact.</td></tr></tbody></table></div>
+<h2 id="s-1-the-short-version">1. The short version</h2>
+<ul><li><strong>Only leagues played in full detail use the coach at all.</strong> In leagues the game runs in the background, every game gets a random tactic. <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li><li><strong>Before each game the head coach scores every tactic</strong> in the game's tactic library against his players, the opponent and his own style, and takes the best one. <span class="pill code">From the game's code</span>.</li><li><strong>His Tactical Knowledge decides how often he gets it right.</strong> A coach rated 14 or more always reasons it out. Below that he sometimes picks at random: about one game in five at the bottom of the scale. <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li><li><strong>His Directness shapes almost every line setting of the tactic he prefers.</strong> Physical play and free roles have no effect on his pick. <span class="pill code">From the game's code</span>.</li><li><strong>During a game he does not change the tactic.</strong> He changes ice time, line matching, how hard each unit pushes, and when he pulls his goalie. <span class="pill code">From the game's code</span>.</li><li><strong>He does not react to results, form or a losing run.</strong> <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li></ul>
+<h2 id="s-2-full-detail-leagues-and-background-leagues">2. Full-detail leagues and background leagues</h2>
+<p>When a save is set up, some leagues are played in full detail (the ones enabled) and the rest run in the background.</p>
+<ul><li><strong>Full-detail leagues:</strong> the game plays each match step by step. The AI coach picks a tactic by reasoning (section 3) and adjusts during the game (section 5). <span class="pill code">From the game's code</span>.</li><li><strong>Background leagues:</strong> the game produces the result without playing it out. The tactic is chosen at random, and nothing changes during the game. <span class="pill code">From the game's code</span>.</li><li><strong>What we saw:</strong> over nine game days in one large world, about 9,000 clubs in background leagues had new tactics after each day's games. By the end they were spread evenly across all of the game's tactics, which is what a random pick produces. Clubs in the six full-detail leagues behaved quite differently (section 4). <span class="pill ok">Tested</span>.</li><li><strong>So a coach's tactical style matters only in leagues played in full detail.</strong> In a background league his ratings play no part in the tactic his team uses.</li></ul>
+<h2 id="s-3-what-drives-the-pick">3. What drives the pick</h2>
+<p><span class="pill code">From the game's code</span>.</p>
+<p>Before every game, the AI club's head coach scores each tactic in the library and takes the highest score. The score has three parts.</p>
+<ul><li><strong>Fit with the players dressed that day.</strong> The game sums the dressed players' skills (skating, playmaking, shooting, physical play, puck skills, checking, positioning, stamina) and their roles, and favours tactics that suit them. This part does not depend on the coach.</li><li><strong>The opponent.</strong> The coach compares the strength of the two teams. Against a weaker side he leans towards attacking tactics; against a stronger side, towards defensive ones.</li><li><strong>The coach's own style.</strong> Four of his ratings count, in the table below.</li></ul>
+<div class="tw"><table><thead><tr><th>Rating</th><th>What it does in the pick</th></tr></thead><tbody><tr><td><strong>Tactical Knowledge</strong></td><td>Decides whether he reasons at all (below).</td></tr><tr><td><strong>Attacking</strong></td><td>Pulls him towards tactics whose lines are set offensively (the mentality setting).</td></tr><tr><td><strong>Directness</strong></td><td>Matched against nine other line settings: aggressiveness, backchecking, gap control, puck pressure, hitting, tempo, passing, shooting and dumping. High Directness prefers all of them turned up; low prefers all of them turned down. This is the largest part of the score that comes from the coach.</td></tr><tr><td><strong>Line Matching</strong></td><td>A small bonus for tactics that match lines, or a small penalty for a coach who likes to roll his lines. It mostly decides close calls.</td></tr></tbody></table></div>
+<ul><li><strong>Not used in the pick:</strong> discipline, power-play and penalty-kill preferences, coaching technique, motivation, man management, physical play and free roles.</li><li><strong>Not known, our reading:</strong> a club that has been successful for several seasons is more often the favourite, so it probably leans towards attacking tactics more often.</li></ul>
+<p><strong>Tactical Knowledge and random picks.</strong> Before reasoning, the game makes a random draw against the coach's Tactical Knowledge (on the 1 to 20 scale). If the draw beats it, he picks a tactic at random instead.</p>
+<div class="tw"><table><thead><tr><th>Tactical Knowledge</th><th>Chance of a random pick</th></tr></thead><tbody><tr><td>14 to 20</td><td>none</td></tr><tr><td>10</td><td>about 6 % (one game in sixteen)</td></tr><tr><td>7</td><td>about 11 %</td></tr><tr><td>1</td><td>20 % (one game in five)</td></tr><tr><td>no head coach</td><td>one game in three</td></tr></tbody></table></div>
+<h2 id="s-4-what-a-coach-prefers-and-what-we-saw">4. What a coach prefers, and what we saw</h2>
+<ul><li><strong>The coach has no "favourite tactic" setting.</strong> His preferences are his ratings: Attacking and Directness are what the staff screen turns into a style description, and Line Matching is his matching preference (high means match lines, low means roll them, the middle means no preference). Which lines are matched, and whether matching is on, belong to each tactic, not to the coach. <span class="pill code">From the game's code</span>.</li></ul>
+<p><strong>What we saw</strong> over nine game days in the six full-detail leagues of one large world (139 clubs in senior, minor and junior leagues). <span class="pill ok">Tested</span>.</p>
+<ul><li><strong>Coaches pick from a small set.</strong> In the top league 21 of 26 clubs changed tactic at least once. In the two minor leagues only 8 of 26 did; the rest used the same tactic in every game.</li><li><strong>Clubs that changed mostly switched between two tactics</strong> and came back to the earlier one.</li><li><strong>Not known, our reading:</strong> that fits a pick that changes with the opponent's strength. We did not check the opponents game by game.</li><li><strong>Tactical Knowledge showed through.</strong> No head coach rated 14 or more used more than two tactics. Among coaches rated 7 or less, about one in four used three or more, which fits the occasional random pick.</li></ul>
+<h2 id="s-5-during-a-game">5. During a game</h2>
+<ul><li><strong>The tactic itself stays fixed</strong> for the whole game. <span class="pill code">From the game's code</span>.</li></ul>
+<p><strong>What the AI coach changes.</strong> <span class="pill code">From the game's code</span>; not watched shift by shift.</p>
+<ul><li><strong>Ice time:</strong> how evenly he spreads it over his forward lines, defence pairs and power-play units.</li><li><strong>Line matching:</strong> on or off.</li><li><strong>How hard each unit pushes:</strong> an attacking or defensive shift per unit.</li></ul>
+<p>He keeps re-assessing the game. He weighs the pre-game strength gap against how the game is going: the score, the period and the time left, and his own taste for attacking. He damps his reaction in high-scoring games and ignores small swings. Typical patterns:</p>
+<ul><li>chasing a game: more aggressive, top lines leaned on;</li><li>well ahead: all lines rolled evenly;</li><li>late in the third and down by one or two: only the top two lines and pairs;</li><li>late in the third and up by one: the top three lines.</li></ul>
+<p>Most of the line-usage settings made before the game are replaced at the coach's first in-game adjustment, early in the first period.</p>
+<p><strong>Pulling the goalie.</strong> <span class="pill code">From the game's code</span>.</p>
+<ul><li>When trailing in the third period he pulls his goalie: normally only when down by one, but a coach who is both ambitious (10 or more) and determined (12 or more) will also pull down by two.</li><li>An average coach pulls with about a minute and a half left. A coach high in Attacking pulls earlier; one high in Patience or Directness waits longer. Together they can move it by up to about three minutes.</li><li>He puts the goalie back if the game is tied.</li></ul>
+<p><strong>Other in-game points.</strong></p>
+<ul><li><strong>A human-run club gets none of the automatic usage changes,</strong> unless the manager has handed the bench to his staff. <span class="pill code">From the game's code</span>.</li><li><strong>Two built-in late-game rules never take effect.</strong> One would cap how aggressive a team gets late in a tied third period. Both depend on a value that is never set while a game is played. <span class="pill code">From the game's code</span> that the value is never set; <strong>Not known, our reading</strong> that the rules therefore never act.</li></ul>
+<p><strong>Special cases.</strong> <span class="pill code">From the game's code</span>. Not tested, because these leagues were not enabled in the world we watched.</p>
+<ul><li><strong>Club sides from Great Britain and Slovenia</strong> play three forward lines all game and lean on their top pairs and first power-play unit.</li><li><strong>Clubs from Finland, Sweden, the Czech Republic and Russia</strong> that dress 20 or more skaters roll all lines evenly whenever they lead by two or more.</li><li><strong>Junior and youth competitions</strong> (age-limited) push harder: the coach reaches his aggressive settings more easily.</li><li><strong>Some fixture types</strong> cap three line settings and lower aggression by a third. Which fixture types is <span class="pill unk">Not known</span>.</li></ul>
+<h2 id="s-6-physical-play-and-free-roles">6. Physical play and free roles</h2>
+<ul><li><strong>A coach's Physical and Free Roles ratings have no effect on the tactic he picks.</strong> Directness is used for every line setting except mentality. <span class="pill code">From the game's code</span>.</li><li><strong>Not known, our reading:</strong> this looks like a slip in the game's code rather than a design choice.</li></ul>
+<h2 id="s-7-across-a-season">7. Across a season</h2>
+<ul><li><strong>The tactic is re-picked before every game.</strong> <span class="pill code">From the game's code</span>.</li><li><strong>Nothing in the choice looks at recent results, form, standings or the coach's job security.</strong> A run of losses changes the pick only through what the coach faces: the players he can dress and the strength of the opponent. <span class="pill code">From the game's code</span>. In the games we watched, no switch pattern followed results. <span class="pill ok">Tested</span>.</li></ul>
+<h2 id="s-8-does-tactical-knowledge-make-a-tactic-work-better">8. Does Tactical Knowledge make a tactic work better?</h2>
+<ul><li><strong>No direct effect on play was found.</strong> No part of the match itself reads it. <strong>Not known, our reading:</strong> it has no effect on how well a tactic is played.</li><li><strong>It acts before the game:</strong> it decides whether the coach reasons or picks at random, and how carefully he sets individual player instructions. <span class="pill code">From the game's code</span>.</li><li><strong>It counts double in a coach's tactical training rating,</strong> which improves players' decisions, off-the-puck movement and teamwork. That applies only to clubs run by a human. For AI clubs the game uses a fixed training value, so an AI coach's Tactical Knowledge does not change how his players train. <span class="pill code">From the game's code</span>.</li><li><strong>There is no "tactic familiarity" value:</strong> a team does not play a tactic better for having used it more. <span class="pill code">From the game's code</span>.</li></ul>
+<h2 id="s-9-what-this-means-in-play">9. What this means in play</h2>
+<ul><li><strong>AI coaches low in Tactical Knowledge are the least predictable,</strong> since they sometimes pick at random. A coach rated 14 or more makes the same choice whenever the line-up and the opponent's strength are the same.</li><li><strong>In background leagues, staff ratings play no part in the tactic,</strong> because every game gets a random tactic.</li><li><strong>Late in games, an attack-minded, impatient AI coach pulls his goalie earliest,</strong> and ambitious, determined coaches will pull down by two.</li><li><strong>A coach's Physical and Free Roles ratings do not affect the tactic an AI coach picks,</strong> though they may still matter elsewhere.</li></ul>
+<h2 id="s-10-what-is-still-open">10. What is still open</h2>
+<ul><li>Whether each switch matches the opponent's strength, game by game.</li><li>Which fixture types carry the reduced-intensity rule.</li><li>The in-game adjustments, watched shift by shift.</li><li>The country rules, in a world where those leagues are enabled.</li><li>How large the training effect is.</li></ul>
+<h2 id="s-what-i-left-out-on-purpose">What I left out on purpose</h2>
+<ul><li><strong>How any of this was found,</strong> beyond the labels.</li><li><strong>The clubs, coaches and leagues we tested on.</strong></li><li><strong>The game's internal settings and their values,</strong> except where a rating or figure is needed to describe the behaviour.</li><li><strong>Advice.</strong> The page reports what the game does; it does not tell you what to do about it.</li></ul>
+<p class="foot">Version 1.0, 12 December 2026. Statements labelled "From the game&#x27;s code" were read from the game&#x27;s program logic for build 1669120 and may differ in other builds.</p>
+</main>
+</body>
+</html>
