@@ -1,6 +1,6 @@
 # How EHM's AI coaches choose and run tactics
 
-*Version 1.0, 12 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
+*Version 1.1, 13 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
 
 This page explains how Eastside Hockey Manager's computer-run coaches pick a tactic before a game, what they change during it, and what does and does not affect their choices. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.
 
@@ -17,10 +17,11 @@ Every statement carries one label.
 ## 1. The short version
 
 - **Only leagues played in full detail use the coach at all.** In leagues the game runs in the background, every game gets a random tactic. **From the game's code**, and **Tested**.
-- **Before each game the head coach scores every tactic** in the game's tactic library against his players, the opponent and his own style, and takes the best one. **From the game's code.**
+- **Before each game the head coach scores each of the game's 14 stock tactics** against his players, the opponent and his own style, and takes the best one whole. He does not mix and match line settings. **From the game's code.**
 - **His Tactical Knowledge decides how often he gets it right.** A coach rated 14 or more always reasons it out. Below that he sometimes picks at random: about one game in five at the bottom of the scale. **From the game's code**, and **Tested**.
 - **His Directness shapes almost every line setting of the tactic he prefers.** Physical play and free roles have no effect on his pick. **From the game's code.**
-- **During a game he does not change the tactic.** He changes ice time, line matching, how hard each unit pushes, and when he pulls his goalie. **From the game's code.**
+- **During a game he does not change the tactic.** He changes ice time, line matching, each line's shooting setting, and when he pulls his goalie. **From the game's code.**
+- **In playoff games, backchecking, hitting and tempo go up to at least Hard, Hard and High** on every even-strength line. **From the game's code.**
 - **He does not react to results, form or a losing run.** **From the game's code**, and **Tested**.
 
 ## 2. Full-detail leagues and background leagues
@@ -81,7 +82,7 @@ Before every game, the AI club's head coach scores each tactic in the library an
 
 - **Ice time:** how evenly he spreads it over his forward lines, defence pairs and power-play units.
 - **Line matching:** on or off.
-- **How hard each unit pushes:** an attacking or defensive shift per unit.
+- **Shooting:** each line's Shooting setting follows his read of the game: Barrage when forced late, Heavy when pressing, Normal in the middle, Selective when he is very defensive. No other line setting changes during a game.
 
 He keeps re-assessing the game. He weighs the pre-game strength gap against how the game is going: the score, the period and the time left, and his own taste for attacking. He damps his reaction in high-scoring games and ignores small swings. Typical patterns:
 
@@ -108,39 +109,60 @@ Most of the line-usage settings made before the game are replaced at the coach's
 - **Club sides from Great Britain and Slovenia** play three forward lines all game and lean on their top pairs and first power-play unit.
 - **Clubs from Finland, Sweden, the Czech Republic and Russia** that dress 20 or more skaters roll all lines evenly whenever they lead by two or more.
 - **Junior and youth competitions** (age-limited) push harder: the coach reaches his aggressive settings more easily.
-- **Some fixture types** cap three line settings and lower aggression by a third. Which fixture types is **Not known**.
 
-## 6. Physical play and free roles
+## 6. Whole tactics, and what changes them in playoffs
+
+- **The coach picks one whole tactic.** The game ships 14 stock tactics, all with zonal coverage. He takes one complete: coverage, every line setting on every line, and the team instructions. His ratings only score the tactics; none of them sets a line setting directly. **From the game's code.**
+- **Default is the plain one.** It is the only stock tactic with all ten line settings at Normal on all four even-strength lines. **From the game's code.**
+- **After the pick, only three things change line settings.** **From the game's code.**
+
+| When | What changes |
+|---|---|
+| Playoff games | Backchecking, Hitting and Tempo go up to at least Hard, Hard and High on the four even-strength lines, for the whole game. A setting already higher stays. His in-game aggression is also cut by a third, so he spends more of the game in his cautious, middle settings. |
+| All-star and showcase games | Mentality Very Offensive, Shooting Barrage, Passing Normal, Aggressiveness Calm, Hitting Very Easy, Puck Pressure Very Easy, Dumping Very Rarely; ice time spread evenly. |
+| During any game | Each line's Shooting setting follows his read of the game (section 5). |
+
+- **The playoff look players report** (zonal; seven settings Normal; Backchecking Hard, Hitting Hard, Tempo High; the same on all four lines) is the Default tactic after the playoff rule. No other stock tactic produces it. **From the game's code.**
+- **Not known, our reading:** why Default turns up so often in playoffs. The cut to aggression puts favourites in the balanced middle more often, and in the middle Default is the one tactic the scoring never marks down. In the regular season the same pick shows as plain Default, all Normal.
+- **The series makes no difference.** Game 7, elimination games and the playoff round do not change the tactic. The only round effect is in two-legged cup ties, where the coach judges leading or trailing on aggregate goals. **From the game's code.**
+
+## 7. Physical play and free roles
 
 - **A coach's Physical and Free Roles ratings have no effect on the tactic he picks.** Directness is used for every line setting except mentality. **From the game's code.**
 - **Not known, our reading:** this looks like a slip in the game's code rather than a design choice.
 
-## 7. Across a season
+## 8. Across a season
 
 - **The tactic is re-picked before every game.** **From the game's code.**
 - **Nothing in the choice looks at recent results, form, standings or the coach's job security.** A run of losses changes the pick only through what the coach faces: the players he can dress and the strength of the opponent. **From the game's code.** In the games we watched, no switch pattern followed results. **Tested.**
 
-## 8. Does Tactical Knowledge make a tactic work better?
+## 9. Does Tactical Knowledge make a tactic work better?
 
 - **No direct effect on play was found.** No part of the match itself reads it. **Not known, our reading:** it has no effect on how well a tactic is played.
 - **It acts before the game:** it decides whether the coach reasons or picks at random, and how carefully he sets individual player instructions. **From the game's code.**
 - **It counts double in a coach's tactical training rating,** which improves players' decisions, off-the-puck movement and teamwork. That applies only to clubs run by a human. For AI clubs the game uses a fixed training value, so an AI coach's Tactical Knowledge does not change how his players train. **From the game's code.**
 - **There is no "tactic familiarity" value:** a team does not play a tactic better for having used it more. **From the game's code.**
 
-## 9. What this means in play
+## 10. What this means in play
 
 - **AI coaches low in Tactical Knowledge are the least predictable,** since they sometimes pick at random. A coach rated 14 or more makes the same choice whenever the line-up and the opponent's strength are the same.
+- **In playoffs, AI lines play harder:** backchecking, hitting and tempo at least Hard, Hard and High, whatever tactic the coach picked.
 - **In background leagues, staff ratings play no part in the tactic,** because every game gets a random tactic.
 - **Late in games, an attack-minded, impatient AI coach pulls his goalie earliest,** and ambitious, determined coaches will pull down by two.
 - **A coach's Physical and Free Roles ratings do not affect the tactic an AI coach picks,** though they may still matter elsewhere.
 
-## 10. What is still open
+## 11. What is still open
 
 - Whether each switch matches the opponent's strength, game by game.
-- Which fixture types carry the reduced-intensity rule.
+- The playoff rule, watched in a running game.
 - The in-game adjustments, watched shift by shift.
 - The country rules, in a world where those leagues are enabled.
 - How large the training effect is.
+
+## Changes in version 1.1
+
+- **Corrected:** version 1.0 said some fixture types cap three line settings. The rule raises them instead, and the fixture types are the playoffs (section 6).
+- **Added:** whole tactics against mix and match, what changes line settings after the pick, and the in-game Shooting setting.
 
 ## What I left out on purpose
 
