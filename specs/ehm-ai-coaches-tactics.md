@@ -1,6 +1,6 @@
 # How EHM's AI coaches choose and run tactics
 
-*Version 1.1, 13 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
+*Version 1.2, 15 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
 
 This page explains how Eastside Hockey Manager's computer-run coaches pick a tactic before a game, what they change during it, and what does and does not affect their choices. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.
 
@@ -22,6 +22,7 @@ Every statement carries one label.
 - **His Directness shapes almost every line setting of the tactic he prefers.** Physical play and free roles have no effect on his pick. **From the game's code.**
 - **During a game he does not change the tactic.** He changes ice time, line matching, each line's shooting setting, and when he pulls his goalie. **From the game's code.**
 - **In playoff games, backchecking, hitting and tempo go up to at least Hard, Hard and High** on every even-strength line. **From the game's code.**
+- **If you let your staff coach your games, the coach on your bench is whoever on your staff has the highest reputation,** not the best tactician. **From the game's code.**
 - **He does not react to results, form or a losing run.** **From the game's code**, and **Tested**.
 
 ## 2. Full-detail leagues and background leagues
@@ -101,7 +102,7 @@ Most of the line-usage settings made before the game are replaced at the coach's
 
 **Other in-game points.**
 
-- **A human-run club gets none of the automatic usage changes,** unless the manager has handed the bench to his staff. **From the game's code.**
+- **A human-run club gets none of the automatic usage changes,** unless the manager has handed the bench to his staff (section 7). **From the game's code.**
 - **Two built-in late-game rules never take effect.** One would cap how aggressive a team gets late in a tied third period. Both depend on a value that is never set while a game is played. **From the game's code** that the value is never set; **Not known, our reading** that the rules therefore never act.
 
 **Special cases.** **From the game's code.** Not tested, because these leagues were not enabled in the world we watched.
@@ -126,47 +127,88 @@ Most of the line-usage settings made before the game are replaced at the coach's
 - **Not known, our reading:** why Default turns up so often in playoffs. The cut to aggression puts favourites in the balanced middle more often, and in the middle Default is the one tactic the scoring never marks down. In the regular season the same pick shows as plain Default, all Normal.
 - **The series makes no difference.** Game 7, elimination games and the playoff round do not change the tactic. The only round effect is in two-legged cup ties, where the coach judges leading or trailing on aggregate goals. **From the game's code.**
 
-## 7. Physical play and free roles
+## 7. Who coaches the bench
+
+Everything above describes "the coach". Which staff member that is depends on who runs the club. This section answers a report from the community, which turned out to be mostly right. **All of it is From the game's code**; not yet watched in a running game.
+
+**AI clubs.** The head coach. With no head coach, the manager. With neither, the game uses neutral ratings.
+
+**Human clubs that let staff coach the games** ("Coach games yourself?" set to No in the manager options):
+
+- **The bench boss is the staff member with the highest current reputation** among the assistant coaches (a player-coach counts as one), the assistant GM and the head coach.
+- **On a tie, the assistant coaches come first, then the assistant GM, then the head coach.** He has to be strictly higher to take the job.
+- **The manager is never picked,** even if he is also the head coach.
+- **If none of them exists,** there is no bench boss and the game uses neutral ratings. The tactic is then picked at random one game in three.
+- **It is decided again before every game,** so a change in reputation shows up the next game.
+- **Exhibition games:** the option for the head coach to take exhibition games uses the same pick, so the head coach is not guaranteed to get them.
+- **Intra-squad scrimmages** always use the head coach.
+
+**What follows the bench boss:**
+
+- the tactic pick (section 3);
+- the pre-game instructions (his Tactical Knowledge decides how well they come out);
+- the in-game changes to ice time, line matching and Shooting (section 5);
+- when the goalie is pulled. The timing comes from his Attacking, Directness and Patience; pulling when two down comes from his Ambition and Determination.
+
+**What stays with other staff:**
+
+- **The motivation boost before a game comes from the head coach,** whoever runs the bench. A head coach rated below 10 for Motivating can lower his players' mood.
+- **Players who dislike their own manager or head coach play a little worse,** and slightly better against an opposing manager or head coach they dislike. This is about those two people, not the bench boss. The community report called it a favourite-staff bonus; the game has no such bonus in its match code, only this dislike term.
+- **Player development counts every assistant coach, the assistant GM and the head coach,** and the head coach's work with youngsters counts once more. The training-category ratings on a human club's training screens use the assistant coaches and the head coach only.
+
+**The "use current" options still apply.** With "Use current tactics" on, your own tactic stands: there is no pick and no in-game changes to ice time or line matching, but the bench boss still decides when to pull the goalie. "Use current team selection" and "Use current lines" are kept too.
+
+**Coaching the games yourself.** Your own tactic, line-up and lines are used, and nothing changes automatically during the game: no ice-time or line-matching changes and no goalie pull. **Not known:** whether going on holiday hands the bench to the automatic set-up.
+
+**In practice:** if you let your staff coach your games, reputation decides who coaches them, not ability. To put your best tactician behind the bench, make sure nobody among your assistant coaches and assistant GM out-ranks him in reputation. Your head coach still matters for motivation and development whoever runs the bench.
+
+## 8. Physical play and free roles
 
 - **A coach's Physical and Free Roles ratings have no effect on the tactic he picks.** Directness is used for every line setting except mentality. **From the game's code.**
 - **Not known, our reading:** this looks like a slip in the game's code rather than a design choice.
 
-## 8. Across a season
+## 9. Across a season
 
 - **The tactic is re-picked before every game.** **From the game's code.**
 - **Nothing in the choice looks at recent results, form, standings or the coach's job security.** A run of losses changes the pick only through what the coach faces: the players he can dress and the strength of the opponent. **From the game's code.** In the games we watched, no switch pattern followed results. **Tested.**
 
-## 9. Does Tactical Knowledge make a tactic work better?
+## 10. Does Tactical Knowledge make a tactic work better?
 
 - **No direct effect on play was found.** No part of the match itself reads it. **Not known, our reading:** it has no effect on how well a tactic is played.
 - **It acts before the game:** it decides whether the coach reasons or picks at random, and how carefully he sets individual player instructions. **From the game's code.**
 - **It counts double in a coach's tactical training rating,** which improves players' decisions, off-the-puck movement and teamwork. That applies only to clubs run by a human. For AI clubs the game uses a fixed training value, so an AI coach's Tactical Knowledge does not change how his players train. **From the game's code.**
 - **There is no "tactic familiarity" value:** a team does not play a tactic better for having used it more. **From the game's code.**
 
-## 10. What this means in play
+## 11. What this means in play
 
 - **AI coaches low in Tactical Knowledge are the least predictable,** since they sometimes pick at random. A coach rated 14 or more makes the same choice whenever the line-up and the opponent's strength are the same.
 - **In playoffs, AI lines play harder:** backchecking, hitting and tempo at least Hard, Hard and High, whatever tactic the coach picked.
 - **In background leagues, staff ratings play no part in the tactic,** because every game gets a random tactic.
 - **Late in games, an attack-minded, impatient AI coach pulls his goalie earliest,** and ambitious, determined coaches will pull down by two.
 - **A coach's Physical and Free Roles ratings do not affect the tactic an AI coach picks,** though they may still matter elsewhere.
+- **On a human club that lets staff coach, reputation decides who coaches the games,** so a well-known but tactically weak assistant can end up behind your bench.
 
-## 11. What is still open
+## 12. What is still open
 
 - Whether each switch matches the opponent's strength, game by game.
 - The playoff rule, watched in a running game.
 - The in-game adjustments, watched shift by shift.
 - The country rules, in a world where those leagues are enabled.
 - How large the training effect is.
+- Who coaches the bench, watched in a running game.
+- Whether a manager on holiday hands his bench to the automatic set-up.
+
+## Changes in version 1.2 (15 December 2026)
+
+- **Added:** who coaches the bench for AI clubs and for human clubs that let staff coach (section 7), with what does and does not follow the bench boss. Prompted by a community report, which this confirms in most points; its "favourite-staff bonus" is a dislike term in the game.
 
 ## Changes in version 1.1
 
 - **Corrected:** version 1.0 said some fixture types cap three line settings. The rule raises them instead, and the fixture types are the playoffs (section 6).
 - **Added:** whole tactics against mix and match, what changes line settings after the pick, and the in-game Shooting setting.
 
-## What I left out on purpose
+## What this page doesn't cover
 
 - **How any of this was found,** beyond the labels.
 - **The clubs, coaches and leagues we tested on.**
 - **The game's internal settings and their values,** except where a rating or figure is needed to describe the behaviour.
-- **Advice.** The page reports what the game does; it does not tell you what to do about it.
