@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What each staff rating in Eastside Hockey Manager changes, and by how much: coaching, physiotherapy, judging, discipline, man management, motivating and tactical knowledge.">
+<title>What EHM&#x27;s Staff Ratings Do</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#15222c; --muted:#55636e; --line:#d5dde3; --accent:#0a6a8f; --accent-soft:#e2f0f6;
+  --ok:#1f6b45; --ok-bg:#dff1e6; --code:#7a5200; --code-bg:#f8ebcc; --unk:#5a4a7d; --unk-bg:#e9e3f4;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif; --font-data:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark }
+html{-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.page{max-width:54rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:1rem}
+.page>*{min-width:0;margin:0}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;text-wrap:balance}
+.lede{color:var(--muted);max-width:65ch}
+h2{font-family:var(--font-display);font-weight:600;font-size:1.45rem;line-height:1.25;text-wrap:balance;padding-top:1.6rem;border-top:1px solid var(--line);margin-top:1.2rem}
+h3{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-top:.6rem}
+p,li{max-width:68ch}
+ul,ol{padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
+.toc h2{border:0;padding:0;margin:0 0 .5rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--font-body);font-weight:600}
+.toc ol{columns:2;column-gap:2rem;display:block}.toc li{margin-bottom:.25rem;break-inside:avoid}
+@media (max-width:560px){.toc ol{columns:1}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .75rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;letter-spacing:.03em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.08rem .5rem;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.code{background:var(--code-bg);color:var(--code)}.pill.unk{background:var(--unk-bg);color:var(--unk)}
+.formula{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.8rem 1rem;font-family:var(--font-data);font-size:.92rem;max-width:none;overflow-wrap:anywhere}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:.6rem}
+.calc>*{margin:0;min-width:0}.calc h3{margin:0}
+.calc-note{color:var(--muted);font-size:.92rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+.presets button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.calc-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;color:var(--muted);font-weight:500}
+.calc-grid input{font:inherit;font-family:var(--font-data);font-size:1rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.calc-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;max-width:none}
+.calc-k{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#c-out{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-sub{color:var(--muted);font-size:.9rem}
+.chart-wrap{overflow-x:auto}#c-chart{width:100%;min-width:320px;height:auto;display:block}
+.foot{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+
+.quote{margin:0;border-left:3px solid var(--line);padding:.6rem 1rem;color:var(--muted);background:var(--surface);border-radius:0 6px 6px 0;max-width:68ch}
+.sheet input,.sheet select{font:inherit;font-size:.9rem;padding:.35rem .45rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:7rem;box-sizing:border-box}
+.sheet input[type=number]{font-family:var(--font-data)}
+.sheet td{vertical-align:middle}
+.sheet .num{font-family:var(--font-data);white-space:nowrap}
+.sheet button,.addrow{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sheet button:hover,.addrow:hover{border-color:var(--accent)}
+.results{display:flex;flex-direction:column;gap:.4rem}
+.big{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.over{color:#b3261e}
+:root[data-theme="dark"] .over{color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .over{color:#ff8a80}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw{position:relative}
+.sheet select{min-width:10.5rem}
+.sheet th,.sheet td{padding:.45rem .35rem}
+.sheet input[type=text]{min-width:6.5rem}
+.sheet input[type=number]{min-width:6.5rem}
+
+</style>
+</head>
+<body>
+<main class="page">
+<h1>What EHM's staff ratings do</h1>
+<p class="lede"><em>Version 1.0, 19 December 2026. Worked out on EHM 1.5.0 (build 1669120). How each rating works is the same in every database.</em></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">The short version</a></li><li><a href="#s-2-what-each-rating-does">What each rating does</a></li><li><a href="#s-3-how-staff-ratings-grow-and-decline">How staff ratings grow and decline</a></li><li><a href="#s-4-a-correction-to-an-earlier-finding">A correction to an earlier finding</a></li><li><a href="#s-5-what-this-means-in-play">What this means in play</a></li><li><a href="#s-6-what-is-still-open">What is still open</a></li><li><a href="#s-related-page">Related page</a></li><li><a href="#s-what-this-page-doesn-t-cover">What this page doesn't cover</a></li></ol></nav>
+<p>This page explains what each of a staff member's ratings in Eastside Hockey Manager actually changes, and by roughly how much. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it. Almost all of it comes from the game's code; very little has been watched in a running game yet.</p>
+<p>Staff ratings are shown on the usual 1 to 20 scale, and every figure below uses that scale.</p>
+<h2 id="s-how-to-read-this">How to read this</h2>
+<p>Every statement carries one label.</p>
+<div class="tw"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="pill ok">Tested</span></td><td>We checked it in a running game.</td></tr><tr><td><span class="pill code">From the game's code</span></td><td>Read from the game's program logic. It has not been separately confirmed in game.</td></tr><tr><td><span class="pill unk">Not known</span></td><td>We could not settle it. Where we have a reading, it is given as our reading, not a fact.</td></tr></tbody></table></div>
+<h2 id="s-1-the-short-version">1. The short version</h2>
+<ul><li><strong>Coaching is the development lever, at every club.</strong> Each coach on your staff speeds up or slows down your players' growth, depending on his coaching rating for the player's position. <strong>A coach rated under 10 is worse than leaving the job empty.</strong> <span class="pill code">From the game's code</span>.</li><li><strong>On a human-run club, coaches also set how good your training is.</strong> AI clubs train at a fixed quality whatever their coaches. <span class="pill code">From the game's code</span>.</li><li><strong>Physiotherapy shortens injuries; it does not prevent them.</strong> A top physio roughly thirds the expected injury length compared with having none. <span class="pill code">From the game's code</span>.</li><li><strong>Judging Player Ability makes a scout's picture of a player's strengths and weaknesses more reliable.</strong> It does not change the star ratings in his report. <strong>Judging Player Potential plays no part in scouting reports at all.</strong> <span class="pill code">From the game's code</span>.</li><li><strong>Motivating moves your players' mood before a game,</strong> up or down by a few points. A head coach with low Motivating is worse than none. <span class="pill code">From the game's code</span>.</li><li><strong>Tactical Knowledge works before the game, not during it.</strong> It decides how often a coach reasons out his tactic instead of picking at random. See the AI coaches page. <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li><li><strong>Level of Discipline and Man Management decide how computer-run clubs punish misbehaving players:</strong> whether they act, and whether it is a warning or a fine. Neither is used in matches. <span class="pill code">From the game's code</span>.</li><li><strong>Staff ratings rise and fall together with the staff member's ability.</strong> There is no separate growth for each rating. <span class="pill code">From the game's code</span>.</li></ul>
+<h2 id="s-2-what-each-rating-does">2. What each rating does</h2>
+<p>All rows are <span class="pill code">From the game's code</span>, except where marked.</p>
+<div class="tw"><table><thead><tr><th>Rating</th><th>What it changes</th><th>How much</th></tr></thead><tbody><tr><td><strong>Coaching Forwards / Defensemen / Goalies</strong></td><td>Player development. Every assistant coach, the assistant GM and the head coach counts, each with his rating for the player's position.</td><td>Each coach multiplies growth by between ×0.89 (rated 1) and ×1.125 (rated 20); 10 is neutral. The coaches' boost is capped at ±2 points per development update: it can make a growth step at most 2 points bigger or smaller. So seven coaches at 20 (about ×2.3 together) roughly double only small growth steps; a large step gains 2 points at most. The coaches only act on a gain, never on a decline.</td></tr><tr><td>Coaching (same)</td><td>Training quality on a human club's training screens</td><td>Each coach is rated for each training category; one strong coach helps a little, a full staff of strong coaches a lot. AI clubs: no effect.</td></tr><tr><td><strong>Working With Youngsters</strong></td><td>Development of young players</td><td>Counts towards each coach's effect for players under 20 (strongly) and 20 to 22 (less); not from 23. The head coach's rating also applies once more, to every player: from about ×0.8 (rated 1) to ×1.5 (rated 20).</td></tr><tr><td><strong>Physiotherapy</strong></td><td>How long a new injury lasts</td><td>The club's best physio counts. With no physio an injury lasts about 1.7 times its base length on average; with a physio rated 20, about half. Injury chance and fitness recovery: no effect found.</td></tr><tr><td><strong>Judging Player Ability</strong></td><td>A scout's strengths-and-weaknesses picture of a player</td><td>A weaker judge is more often off, by up to 10 points on the 1 to 20 scale. The chance he is off for a given player is certain at 1 and about one in three at 20. The error stays the same for that player; it is not re-rolled each report.</td></tr><tr><td>Judging Player Ability</td><td>How fast you learn about players you face in matches</td><td>A better judge gets you full knowledge sooner: at 20 often after one game, at 1 after about three.</td></tr><tr><td><strong>Judging Player Potential</strong></td><td>Scouting reports</td><td>Not used. It does help decide who becomes chief scout, and which computer-run club lands a high-potential young player.</td></tr><tr><td><strong>Man Management</strong></td><td>Which attributes a scout notices</td><td>Higher Man Management, more attributes noticed. Also, for computer-run clubs: a warning rather than a fine (see below).</td></tr><tr><td><strong>Level of Discipline</strong> and <strong>Man Management</strong></td><td>How a computer-run club's manager handles a misbehaving player</td><td>Discipline decides whether he acts: almost always at 10 or more after an incident, less often for day-to-day issues (about one in five at 5, three in four at 20). Man Management then picks a warning over a fine: about 40 % at 5, 85 % at 20.</td></tr><tr><td><strong>Motivating</strong> (head coach)</td><td>Each player's mood before a game</td><td>Rated 20: a random boost of 0 to +9; rated 10: nothing; rated 1: a random drop of 0 to −9. Small next to form and complacency. With no head coach, a small boost.</td></tr><tr><td><strong>Tactical Knowledge</strong></td><td>Whether the coach reasons out his tactic, and how cleanly his pre-game player instructions come out</td><td>Never a random tactic from 14 up; one game in five at 1. See the AI coaches page. <span class="pill ok">Tested</span> for the random pick. No effect during play was found.</td></tr><tr><td><strong>Determination</strong> (staff)</td><td>When an AI coach pulls his goalie</td><td>With Ambition 10 or more and Determination 12 or more, he will also pull when two down, and a little earlier. See the AI coaches page.</td></tr><tr><td><strong>Adaptability</strong> (staff)</td><td>Not known</td><td>Read only near languages and job moves. <span class="pill unk">Not known</span>.</td></tr></tbody></table></div>
+<p><strong>Ratings the game keeps but does not show in the staff list.</strong> A coaching-technique rating feeds the skater training categories, with fitness taking it the other way round. Power-play and penalty-kill coaching ratings: no use found. A chairman's patience decides how fast the board's confidence falls after bad weeks: four times as fast at 1, a quarter as fast at 20. <span class="pill code">From the game's code</span>.</p>
+<h2 id="s-3-how-staff-ratings-grow-and-decline">3. How staff ratings grow and decline</h2>
+<ul><li><strong>A staff member's ratings follow his current ability.</strong> Whenever it changes, the game re-scales all his ratings around it, the ones that matter most for his job most heavily. Roughly, every 15 points of ability is one point on his average shown rating. <span class="pill code">From the game's code</span>.</li><li><strong>His potential ability caps it.</strong> Once his current ability reaches it, his ratings stop rising. <span class="pill code">From the game's code</span>.</li><li><strong>How fast he grows depends on his ambition,</strong> and when he stops growing and starts to decline depends on his professionalism. <span class="pill code">From the game's code</span>.</li><li><strong>No staff training was found.</strong> Staff do not improve rating by rating. <span class="pill code">From the game's code</span>.</li></ul>
+<h2 id="s-4-a-correction-to-an-earlier-finding">4. A correction to an earlier finding</h2>
+<p>An earlier reading said a scout's own ratings play no part in his reports. That is too broad:</p>
+<ul><li><strong>The star ratings in a report</strong> (current and future ability) <strong>are not affected by the scout's judging.</strong> Scouts disagree because of luck, the games they watched and their club's standing. Unchanged.</li><li><strong>The written report</strong> is not affected by the scout's ratings either. Unchanged.</li><li><strong>The strengths-and-weaknesses picture the game keeps with each report is affected:</strong> Judging Player Ability sets how often it is off, and Man Management sets which attributes are noticed. Where the game shows this picture is <span class="pill unk">Not known</span>; our reading is a highlight of a player's best and worst attributes in the scouting screens.</li></ul>
+<h2 id="s-5-what-this-means-in-play">5. What this means in play</h2>
+<ul><li><strong>Hire coaches rated above 10 for the positions you develop, or leave the job empty.</strong> A weak coach drags growth down.</li><li><strong>Your head coach's Working With Youngsters counts for every player,</strong> not only juniors.</li><li><strong>On a human club, the training screens reward a full staff of good coaches.</strong> AI clubs do not get that benefit.</li><li><strong>A good physio is worth having for long injuries:</strong> he shortens them a lot, though he will not stop players getting hurt.</li><li><strong>For reliable scouting of a player's strengths and weaknesses, look at Judging Player Ability.</strong> For star ratings, the scout's judging makes no difference.</li><li><strong>A head coach with low Motivating costs you a little mood before every game.</strong> For who actually coaches your bench, see the AI coaches page: the motivation always comes from the head coach.</li></ul>
+<h2 id="s-6-what-is-still-open">6. What is still open</h2>
+<ul><li>What a computer-run club values when it hires staff.</li><li>Whether staff play any part in contract talks or player unhappiness.</li><li>Injury chance and day-to-day fitness recovery.</li><li>The training camp.</li><li>Any use of the power-play and penalty-kill coaching ratings.</li><li>Exactly what a player's pre-game mood changes during play.</li><li>Nearly all of this, watched in a running game.</li></ul>
+<h2 id="s-related-page">Related page</h2>
+<ul><li><strong>How EHM's AI coaches choose and run tactics</strong> (ehm-ai-coaches-tactics): who coaches the bench, Tactical Knowledge and the random pick, the goalie pull, and where Motivating comes from.</li></ul>
+<h2 id="s-what-this-page-doesn-t-cover">What this page doesn't cover</h2>
+<ul><li><strong>How any of this was found,</strong> beyond the labels.</li><li><strong>The clubs, staff and saves we looked at.</strong></li><li><strong>The game's internal settings and their values,</strong> except where a rating or figure is needed to describe the behaviour.</li></ul>
+<p class="foot">Version 1.0, 19 December 2026. Statements labelled "From the game&#x27;s code" were read from the game&#x27;s program logic for build 1669120 and may differ in other builds.</p>
+</main>
+</body>
+</html>
