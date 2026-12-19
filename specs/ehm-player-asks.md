@@ -1,6 +1,6 @@
 # How EHM prices players: wage asks and contract demands
 
-*Version 1.0, 1 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play,
+*Version 1.1, 19 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play,
 and not checked against the game's screens.*
 
 This page explains how Eastside Hockey Manager works out what a player wants to be paid: his wage ask, the contract he
@@ -133,9 +133,12 @@ current wage of 1,500,000.
 - So the cut holds his ask at his current wage, where without it he would have asked 2,000,000.
 
 **So a top player can fall short of his position's maximum.** The curve only reaches it at a score of 10,000, and the
-soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M, unless
-his current contract or the club's own wage figure lifts it. That is arithmetic on the game's rules, not a measured
-ask.
+soft cap does most of the rest. In the database we tested, a fresh ask for an NHL forward tops out near 13.4M. That is a limit on the ask the game
+builds from his reputation, not on what he can be paid. In negotiation, four things can take him higher: his current
+contract, the club's top salary (section 5.3) where his club already pays that much, a "pay me like the top players"
+grievance, and his reluctance to sign. Beyond the limits in section 5.3, only the league's maximum stops them (20.8M in
+the database we tested, a share of the salary cap set in the database). The 13.4M figure is arithmetic on the game's
+rules, not a measured ask.
 
 **Try it:** the web version of this page has a wage-ask calculator that follows a player's ask through these steps, with a chart of the curve and the soft cap.
 
@@ -171,9 +174,19 @@ His demand is at most a cap over his current annual wage:
 
 ### 5.3 The star floor
 
-- A star aged 25–33 who passes reputation and status checks has his demand lifted to a floor set against a benchmark
-  that grows with his standing.
-- **Personality scales it: high Ambition, low Loyalty and low Professionalism push a star's demand up.**
+- A star aged 25–33 who passes reputation and status checks has his demand lifted toward **the highest salary his club
+  already pays** (players and key staff). That can be his own salary.
+- He can be lifted to as much as 105 % of it. Loyalty limits the lift to 2× his own demand (Loyalty under 5), 1.5×
+  (5–11) or 1.25× (12 and up). A goalie's benchmark is capped at 5.5M.
+- **Personality sets the share: high Ambition, low Loyalty and low Professionalism push it up.** Goalies and defencemen
+  get a lower share.
+- It applies to new signings as well as renewals, using the signing club's top salary.
+- **So high salaries spread within a club.** A club that already pays a star a lot will see its next star ask for nearly
+  as much. So top salaries ratchet upward over seasons, by up to 5 % per renewal for a club's top earner, until they
+  reach the league's maximum.
+- **The top-pay grievance:** an ambitious, well-known player paid under 90 % of his club's top salary may decide he
+  should be paid like the top players. He becomes less likely to the more professional and loyal he is. Once he has, he
+  asks for at least 95 % of the club's top salary.
 
 ### 5.4 Willingness and refusals
 
@@ -315,8 +328,16 @@ recently, is looking at a club far below his reputation, or, if he is loyal, wou
 
 **Why does a top player not reach his position's maximum wage?** The curve reaches the maximum only at a reputation
 score of 10,000, and the top end is squeezed on the way (section 4), most of all by the soft cap: a forward keeps only
-20 % of any ask above 11,500,000. His current contract, the club's own wage figure and, in negotiation, the star
-floor can lift him back up. The league's maximum also caps the contract.
+20 % of any ask above 11,500,000. His current contract, the club's own wage figure, and in negotiation the club's top salary (the star floor and the
+top-pay grievance) and his reluctance to sign can lift him back up, as far as the league's maximum.
+
+## Changes in version 1.1 (19 December 2026)
+
+- **Corrected:** the top of a player's ask is a limit on the ask the game builds from his reputation, not on his pay.
+  His current contract, the club's top salary, a top-pay grievance and his reluctance to sign can take him higher, up to
+  the league's maximum (sections 4 and 5.3).
+- **Replaced:** the star floor is set against the highest salary his club already pays, not a benchmark that grows with
+  his standing (section 5.3).
 
 ## What I left out on purpose
 
