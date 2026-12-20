@@ -81,8 +81,8 @@ td{font-variant-numeric:tabular-nums}
 <body>
 <main class="page">
 <h1>How EHM prices players: wage asks and contract demands</h1>
-<p class="lede"><em>Version 1.1, 19 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play, and not checked against the game's screens.</em></p>
-<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">1. The short version</a></li><li><a href="#s-2-the-wage-ask">2. The wage ask</a></li><li><a href="#s-3-the-reputation-score">3. The reputation score</a></li><li><a href="#s-4-how-the-top-end-is-squeezed">4. How the top end is squeezed</a></li><li><a href="#s-5-the-contract-demand">5. The contract demand</a></li><li><a href="#s-6-willingness-will-he-sign-with-your-club">6. Willingness: will he sign with your club?</a></li><li><a href="#s-7-the-contract-s-terms">7. The contract's terms</a></li><li><a href="#s-8-which-traits-matter-where">8. Which traits matter where</a></li><li><a href="#s-9-where-the-wage-ask-is-used">9. Where the wage ask is used</a></li><li><a href="#s-10-common-questions">10. Common questions</a></li><li><a href="#s-changes-in-version-1-1-19-december-2026">Changes in version 1.1 (19 December 2026)</a></li><li><a href="#s-what-i-left-out-on-purpose">What I left out on purpose</a></li></ol></nav>
+<p class="lede"><em>Version 1.2, 19 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play, and not checked against the game's screens.</em></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">1. The short version</a></li><li><a href="#s-2-the-wage-ask">2. The wage ask</a></li><li><a href="#s-3-the-reputation-score">3. The reputation score</a></li><li><a href="#s-4-how-the-top-end-is-squeezed">4. How the top end is squeezed</a></li><li><a href="#s-5-the-contract-demand">5. The contract demand</a></li><li><a href="#s-6-willingness-will-he-sign-with-your-club">6. Willingness: will he sign with your club?</a></li><li><a href="#s-7-the-contract-s-terms">7. The contract's terms</a></li><li><a href="#s-8-which-traits-matter-where">8. Which traits matter where</a></li><li><a href="#s-9-where-the-wage-ask-is-used">9. Where the wage ask is used</a></li><li><a href="#s-10-common-questions">10. Common questions</a></li><li><a href="#s-changes-in-version-1-2-19-december-2026">Changes in version 1.2 (19 December 2026)</a></li><li><a href="#s-changes-in-version-1-1-19-december-2026">Changes in version 1.1 (19 December 2026)</a></li><li><a href="#s-what-i-left-out-on-purpose">What I left out on purpose</a></li></ol></nav>
 <p>This page explains how Eastside Hockey Manager works out what a player wants to be paid: his wage ask, the contract he demands when you negotiate, the terms of that contract, and which personality traits change it.</p>
 <h2 id="s-how-to-read-this">How to read this</h2>
 <p>Every statement here was <strong>read from the game's own code</strong>, not estimated from watching seasons play out, and it has not been checked against the game's screens. Two labels are used:</p>
@@ -434,7 +434,7 @@ A player tied to the NHL will not join a lesser club.
 <ul><li>
 Willingness is 3.5, scaled by his likes and dislikes, his standing at the club and his squad status. Status 7 is in effect a refusal.
 </li><li>
-<strong>Nothing else acts at a renewal</strong>, so a player with an ordinary standing asks his demand itself.
+<strong>Nothing else acts at a renewal, with one exception.</strong> Close to the end of his deal (between 20 and 54 days left, depending on the player), a player below a reputation bar skips the scaling: his willingness is 3.5 whatever his likes, standing or status, and he asks his demand itself. The bar is roughly 4,300 to 4,750, rising with his Loyalty, 20 lower for each point of Ambition, and higher at a club better known than he is. <strong>From the game's code.</strong>
 </li></ul>
 <h3 id="s-6-4-for-a-move-step-by-step">6.4 For a move, step by step</h3>
 <ol><li>
@@ -495,6 +495,10 @@ It is held within the league's minimum and maximum lengths.
 <h2 id="s-10-common-questions">10. Common questions</h2>
 <p><strong>Why does a player ask for 35,000,000?</strong> It is the game's refusal ask: he will not negotiate. It happens when his willingness is very low (section 6), when he is 39 or older and asks big money, or when he is offered a minor role for big money. Willingness is lowest for a player who has a long deal left (on some contracts), is offered a minor role, arrived at his club recently, is looking at a club far below his reputation, or, if he is loyal, would be joining his club's rival.</p>
 <p><strong>Why does a top player not reach his position's maximum wage?</strong> The curve reaches the maximum only at a reputation score of 10,000, and the top end is squeezed on the way (section 4), most of all by the soft cap: a forward keeps only 20 % of any ask above 11,500,000. His current contract, the club's own wage figure, and in negotiation the club's top salary (the star floor and the top-pay grievance) and his reluctance to sign can lift him back up, as far as the league's maximum.</p>
+<h2 id="s-changes-in-version-1-2-19-december-2026">Changes in version 1.2 (19 December 2026)</h2>
+<ul><li>
+<strong>Reworded:</strong> section 6.3, a renewal shortcut close to the end of a deal (it was already in the game's code we read; the page had simplified it away).
+</li></ul>
 <h2 id="s-changes-in-version-1-1-19-december-2026">Changes in version 1.1 (19 December 2026)</h2>
 <ul><li>
 <strong>Corrected:</strong> the top of a player's ask is a limit on the ask the game builds from his reputation, not on his pay. His current contract, the club's top salary, a top-pay grievance and his reluctance to sign can take him higher, up to the league's maximum (sections 4 and 5.3).
@@ -511,7 +515,7 @@ It is held within the league's minimum and maximum lengths.
 </li><li>
 <strong>The players and saves we tested on.</strong>
 </li></ul>
-<p class="foot">Version 1.1, 19 December 2026. Everything on this page was read from the game's program logic for build 1669120; it was not estimated from play and not checked against the game's screens. Club and league figures belong to your database. <a href="index.html">All guides</a>.</p>
+<p class="foot">Version 1.2, 19 December 2026. Everything on this page was read from the game's program logic for build 1669120; it was not estimated from play and not checked against the game's screens. Club and league figures belong to your database. <a href="index.html">All guides</a>.</p>
 </main>
 </body>
 </html>

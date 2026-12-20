@@ -1,6 +1,6 @@
 # How EHM prices players: wage asks and contract demands
 
-*Version 1.1, 19 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play,
+*Version 1.2, 19 December 2026. Read from the game's own code for EHM 1.5.0 (build 1669120). Not estimated from play,
 and not checked against the game's screens.*
 
 This page explains how Eastside Hockey Manager works out what a player wants to be paid: his wage ask, the contract he
@@ -252,7 +252,10 @@ is. Zero or less is a refusal, 3.15 is neutral and 3.5 is keen.
 
 - Willingness is 3.5, scaled by his likes and dislikes, his standing at the club and his squad status. Status 7 is in
   effect a refusal.
-- **Nothing else acts at a renewal**, so a player with an ordinary standing asks his demand itself.
+- **Nothing else acts at a renewal, with one exception.** Close to the end of his deal (between 20 and 54 days left,
+  depending on the player), a player below a reputation bar skips the scaling: his willingness is 3.5 whatever his
+  likes, standing or status, and he asks his demand itself. The bar is roughly 4,300 to 4,750, rising with his Loyalty,
+  20 lower for each point of Ambition, and higher at a club better known than he is. **From the game's code.**
 
 ### 6.4 For a move, step by step
 
@@ -330,6 +333,11 @@ recently, is looking at a club far below his reputation, or, if he is loyal, wou
 score of 10,000, and the top end is squeezed on the way (section 4), most of all by the soft cap: a forward keeps only
 20 % of any ask above 11,500,000. His current contract, the club's own wage figure, and in negotiation the club's top salary (the star floor and the
 top-pay grievance) and his reluctance to sign can lift him back up, as far as the league's maximum.
+
+## Changes in version 1.2 (19 December 2026)
+
+- **Reworded:** section 6.3, a renewal shortcut close to the end of a deal (it was already in the game's code we read; the
+  page had simplified it away).
 
 ## Changes in version 1.1 (19 December 2026)
 

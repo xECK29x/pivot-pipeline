@@ -1,6 +1,6 @@
 # How EHM's AI coaches choose and run tactics
 
-*Version 1.2, 15 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
+*Version 1.3, 19 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
 
 This page explains how Eastside Hockey Manager's computer-run coaches pick a tactic before a game, what they change during it, and what does and does not affect their choices. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.
 
@@ -177,7 +177,7 @@ Everything above describes "the coach". Which staff member that is depends on wh
 - **No direct effect on play was found.** No part of the match itself reads it. **Not known, our reading:** it has no effect on how well a tactic is played.
 - **It acts before the game:** it decides whether the coach reasons or picks at random, and how carefully he sets individual player instructions. **From the game's code.**
 - **It counts double in a coach's tactical training rating,** which improves players' decisions, off-the-puck movement and teamwork. That applies only to clubs run by a human. For AI clubs the game uses a fixed training value, so an AI coach's Tactical Knowledge does not change how his players train. **From the game's code.**
-- **There is no "tactic familiarity" value:** a team does not play a tactic better for having used it more. **From the game's code.**
+- **No "tactic familiarity" value was found:** nothing suggests a team plays a tactic better for having used it more. **From the game's code.**
 
 ## 11. What this means in play
 
@@ -197,6 +197,10 @@ Everything above describes "the coach". Which staff member that is depends on wh
 - How large the training effect is.
 - Who coaches the bench, watched in a running game.
 - Whether a manager on holiday hands his bench to the automatic set-up.
+
+## Changes in version 1.3 (19 December 2026)
+
+- **Reworded:** "there is no tactic familiarity value" now says none was found. A thing that does not exist cannot be searched for directly, so the page says what the search found.
 
 ## Changes in version 1.2 (15 December 2026)
 
