@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What Eastside Hockey Manager&#x27;s Unable to write data to disk error means, what can cause it, and how to check each cause.">
+<title>EHM&#x27;s &quot;Unable to write data to disk&quot; Error</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#15222c; --muted:#55636e; --line:#d5dde3; --accent:#0a6a8f; --accent-soft:#e2f0f6;
+  --ok:#1f6b45; --ok-bg:#dff1e6; --code:#7a5200; --code-bg:#f8ebcc; --unk:#5a4a7d; --unk-bg:#e9e3f4;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif; --font-data:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark }
+html{-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.page{max-width:54rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:1rem}
+.page>*{min-width:0;margin:0}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;text-wrap:balance}
+.lede{color:var(--muted);max-width:65ch}
+h2{font-family:var(--font-display);font-weight:600;font-size:1.45rem;line-height:1.25;text-wrap:balance;padding-top:1.6rem;border-top:1px solid var(--line);margin-top:1.2rem}
+h3{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-top:.6rem}
+p,li{max-width:68ch}
+ul,ol{padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
+.toc h2{border:0;padding:0;margin:0 0 .5rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--font-body);font-weight:600}
+.toc ol{columns:2;column-gap:2rem;display:block}.toc li{margin-bottom:.25rem;break-inside:avoid}
+@media (max-width:560px){.toc ol{columns:1}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .75rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;letter-spacing:.03em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.08rem .5rem;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.code{background:var(--code-bg);color:var(--code)}.pill.unk{background:var(--unk-bg);color:var(--unk)}
+.formula{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.8rem 1rem;font-family:var(--font-data);font-size:.92rem;max-width:none;overflow-wrap:anywhere}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:.6rem}
+.calc>*{margin:0;min-width:0}.calc h3{margin:0}
+.calc-note{color:var(--muted);font-size:.92rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+.presets button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.calc-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;color:var(--muted);font-weight:500}
+.calc-grid input{font:inherit;font-family:var(--font-data);font-size:1rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.calc-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;max-width:none}
+.calc-k{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#c-out{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-sub{color:var(--muted);font-size:.9rem}
+.chart-wrap{overflow-x:auto}#c-chart{width:100%;min-width:320px;height:auto;display:block}
+.foot{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+
+.quote{margin:0;border-left:3px solid var(--line);padding:.6rem 1rem;color:var(--muted);background:var(--surface);border-radius:0 6px 6px 0;max-width:68ch}
+.sheet input,.sheet select{font:inherit;font-size:.9rem;padding:.35rem .45rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:7rem;box-sizing:border-box}
+.sheet input[type=number]{font-family:var(--font-data)}
+.sheet td{vertical-align:middle}
+.sheet .num{font-family:var(--font-data);white-space:nowrap}
+.sheet button,.addrow{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sheet button:hover,.addrow:hover{border-color:var(--accent)}
+.results{display:flex;flex-direction:column;gap:.4rem}
+.big{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.over{color:#b3261e}
+:root[data-theme="dark"] .over{color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .over{color:#ff8a80}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw{position:relative}
+.sheet select{min-width:10.5rem}
+.sheet th,.sheet td{padding:.45rem .35rem}
+.sheet input[type=text]{min-width:6.5rem}
+.sheet input[type=number]{min-width:6.5rem}
+
+</style>
+</head>
+<body>
+<main class="page">
+<h1>EHM's "Unable to write data to disk" error</h1>
+<p class="lede"><em>Version 1.0, 27 December 2026. Worked out on EHM 1.5.0 (build 1669120). The error works the same way in every database.</em></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">The short version</a></li><li><a href="#s-2-what-the-error-means">What the error means</a></li><li><a href="#s-3-what-is-proven-and-what-is-our-reading">What is proven and what is our reading</a></li><li><a href="#s-4-the-user-data-folder-is-the-top-of-a-drive">The User Data Folder is the top of a drive</a></li><li><a href="#s-5-onedrive-or-a-cloud-synced-documents-folder">OneDrive or a cloud-synced Documents folder</a></li><li><a href="#s-6-antivirus-or-controlled-folder-access">Antivirus or Controlled Folder Access</a></li><li><a href="#s-7-a-full-or-read-only-drive">A full or read-only drive</a></li><li><a href="#s-8-a-quick-order-to-try">A quick order to try</a></li><li><a href="#s-9-what-is-still-open">What is still open</a></li><li><a href="#s-what-this-page-doesn-t-cover">What this page doesn't cover</a></li></ol></nav>
+<p>This page explains the error box titled <strong>Disk Space Error</strong>, whose first line is "Unable to write data to disk", and its close relative <strong>Disk I/O Error</strong>, "Unable to access data from disk". It covers what they mean, what can cause them and how to check each cause. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.</p>
+<h2 id="s-how-to-read-this">How to read this</h2>
+<p>Every statement about the game carries one label.</p>
+<div class="tw"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="pill ok">Tested</span></td><td>We checked it on a real install.</td></tr><tr><td><span class="pill code">From the game's code</span></td><td>Read from the game's program logic. It has not been separately confirmed in game.</td></tr><tr><td><span class="pill unk">Not known</span></td><td>We could not settle it. Where we have a reading, it is given as our reading, not a fact.</td></tr></tbody></table></div>
+<h2 id="s-1-the-short-version">1. The short version</h2>
+<ul><li><strong>The box usually isn't about free space.</strong> It appears when EHM can't open or write one of its history files. The game doesn't work out why; it only knows the file couldn't be used. <span class="pill code">From the game's code</span>.</li><li><strong>The files are on your Windows drive, not in your User Data Folder.</strong> They are in <strong>%LOCALAPPDATA%\Sports Interactive\EHM\Temporary</strong>, normally on C:. <strong>From the game's code; tested.</strong></li><li><strong>They are not your saved games.</strong> They are working copies the game uses while a save is open. <strong>From the game's code; tested.</strong></li><li><strong>The likeliest cause is another program:</strong> antivirus, a backup or sync tool, or a second copy of EHM. <strong>Not known, our reading.</strong></li><li><strong>If your User Data Folder is the top of a drive, such as D:\,</strong> move it to a folder such as D:\EHM Data. Section 4 says what we know about that case and what we don't.</li></ul>
+<h2 id="s-2-what-the-error-means">2. What the error means</h2>
+<ul><li><strong>What the files hold.</strong> League and cup history, injuries, bans, awards, records, and player and staff history. <span class="pill code">From the game's code</span>.</li><li><strong>When the game uses them.</strong> It adds to them as days pass: injuries, signings, awards, cup results and season ends. So the box can appear while you continue the game. <span class="pill code">From the game's code</span>.</li><li><strong>Why it is easily upset.</strong> For each new entry the game opens the file, writes and closes it again. To add to a file that already has entries, it needs that file to itself. It tries once and doesn't retry. <span class="pill code">From the game's code</span>.</li></ul>
+<p><strong>The two boxes point to different moments:</strong></p>
+<div class="tw"><table><thead><tr><th>Box</th><th>What failed</th><th>What it suggests</th></tr></thead><tbody><tr><td><strong>Disk Space Error</strong></td><td>Most often, reopening a history file that already existed</td><td>The file is in use, has been removed, or Windows refuses access</td></tr><tr><td><strong>Disk I/O Error</strong></td><td>Can be the first entry in a history file, where the game creates the file if it is missing</td><td>Windows refuses to let EHM create or write files in that folder</td></tr></tbody></table></div>
+<p>What each box means is <span class="pill code">From the game's code</span>. What it suggests is our reading.</p>
+<h2 id="s-3-what-is-proven-and-what-is-our-reading">3. What is proven and what is our reading</h2>
+<div class="tw"><table><thead><tr><th>Possible cause</th><th>What is proven</th><th>What is our reading</th></tr></thead><tbody><tr><td>Another program has the file open</td><td>The game can't reopen a file that another program is using, and shows this box. <span class="pill code">From the game's code</span>.</td><td>Antivirus, backup and sync tools are the likeliest programs.</td></tr><tr><td>The file was removed during play</td><td>A missing file shows this box, and closing a save clears the folder. <strong>From the game's code; tested</strong> for the clearing.</td><td>A second copy of EHM, a cleaning tool or antivirus quarantine could remove it.</td></tr><tr><td>Windows or antivirus blocks EHM</td><td>Refused access shows one of the two boxes. <span class="pill code">From the game's code</span>.</td><td>How often this happens.</td></tr><tr><td>The Windows drive is full</td><td>A failed write shows the <strong>Disk Space Error</strong> box. The game doesn't check free space first. <span class="pill code">From the game's code</span>.</td><td>A full drive may often lose an entry without any box.</td></tr><tr><td>The folder or a file is read-only</td><td>Refused access shows one of the two boxes. <span class="pill code">From the game's code</span>.</td><td>It can happen after files are copied or restored from elsewhere.</td></tr><tr><td>The User Data Folder is the top of a drive</td><td>The history files are not in that folder. <strong>From the game's code; tested</strong> with that folder on another drive.</td><td>See section 4.</td></tr><tr><td>Documents is synced by OneDrive or another cloud service</td><td>The history files are not in Documents. <strong>From the game's code; tested.</strong></td><td>See section 5.</td></tr></tbody></table></div>
+<p>We have not made the error happen on purpose, so none of these causes has been seen producing it.</p>
+<h2 id="s-4-the-user-data-folder-is-the-top-of-a-drive">4. The User Data Folder is the top of a drive</h2>
+<p>This is the case where the folder is set to a drive itself, such as <strong>D:\</strong>, not to a folder on it.</p>
+<ul><li><strong>What the folder is for.</strong> The game keeps your saves, databases, tactics, skins and printouts in folders inside it. At the top of a drive, those folders end up loose among everything else there. <span class="pill code">From the game's code</span>.</li><li><strong>What we know.</strong> The history files behind this error are kept elsewhere, whatever the User Data Folder is set to. We found no link from this setting to the error box. <span class="pill code">From the game's code</span>.</li><li><strong>What we don't know.</strong> We have not tested a drive's top level. Windows can apply stricter rules there than in an ordinary folder, which could stop EHM creating its folders or saves. <strong>Not known, our reading.</strong></li></ul>
+<p><strong>How to check:</strong> open EHM's preferences and look at the user folder. If it is only a drive letter, this is your case.</p>
+<p><strong>The fix:</strong></p>
+<ul><li>Create an ordinary folder, for example <strong>D:\EHM Data</strong>, and select it as the user folder in EHM's preferences.</li><li>With EHM closed, move the game's own folders, such as <strong>games</strong>, <strong>databases</strong> and <strong>tactics</strong>, from the top of the drive into the new one. Otherwise your saves stay in the old place. <strong>Not known, our reading:</strong> we have not tested the move.</li><li>If the error comes back, the cause is one of those in sections 5 to 7.</li></ul>
+<h2 id="s-5-onedrive-or-a-cloud-synced-documents-folder">5. OneDrive or a cloud-synced Documents folder</h2>
+<p>By default the User Data Folder is inside Documents, and OneDrive can sync Documents. That can affect your saves, but the history files are not there. <span class="pill code">From the game's code</span>. So a synced Documents folder is unlikely to cause this box by itself. A sync or backup tool set to cover your whole Windows profile could cause it. <strong>Not known, our reading.</strong></p>
+<p><strong>How to check:</strong></p>
+<ul><li>In File Explorer, right-click <strong>Documents</strong>, choose <strong>Properties</strong> and look at the location. If the path contains <strong>OneDrive</strong>, the folder is synced.</li><li>For any other sync or backup tool, see whether its list of folders includes <strong>AppData</strong> or your whole user folder.</li></ul>
+<p><strong>What to try:</strong> pause syncing and play on for a while. If the error stops, exclude the <strong>Temporary</strong> folder from that tool. To keep saves out of the sync as well, use a User Data Folder outside Documents.</p>
+<h2 id="s-6-antivirus-or-controlled-folder-access">6. Antivirus or Controlled Folder Access</h2>
+<p>Antivirus programs often scan a file just after it is written, which is when the game may want it back. They can also block a program they don't recognise. <strong>Not known, our reading.</strong></p>
+<p>Controlled Folder Access is a Windows setting that stops unknown programs changing protected folders. By default it covers Documents, not the folder with the history files. It is more likely to block saving than to cause this box, unless you added more folders to it.</p>
+<p><strong>How to check:</strong></p>
+<ul><li>Open <strong>Windows Security</strong>, then <strong>Virus &amp; threat protection</strong>, then <strong>Protection history</strong>. Look for an entry that names <strong>ehm.exe</strong>.</li><li>On the same page, open <strong>Ransomware protection</strong> and see whether <strong>Controlled folder access</strong> is on.</li><li>With another antivirus, look in its own history or quarantine list.</li></ul>
+<p><strong>What to try:</strong> if EHM was blocked by Controlled Folder Access, use <strong>Allow an app through Controlled folder access</strong> and add <strong>ehm.exe</strong>. For antivirus, add an exclusion for the <strong>Temporary</strong> folder only.</p>
+<h2 id="s-7-a-full-or-read-only-drive">7. A full or read-only drive</h2>
+<p><strong>A full drive.</strong> The drive that matters is the one with Windows on it, even if your saves are elsewhere. Opening a save unpacks its history files there, about 1 GB for one large save. <span class="pill ok">Tested</span>. EHM's own low-space warning looks at the User Data Folder's drive instead. <span class="pill code">From the game's code</span>.</p>
+<ul><li><strong>How to check:</strong> open <strong>This PC</strong> and look at the free space on C:.</li><li><strong>What to try:</strong> free up a few GB, then load your save again.</li></ul>
+<p><strong>A read-only folder or file.</strong></p>
+<ul><li><strong>How to check:</strong> paste <strong>%LOCALAPPDATA%\Sports Interactive\EHM\Temporary</strong> into File Explorer's address bar and create an empty text file there. If Windows refuses, your account can't write to the folder. Delete the test file afterwards.</li><li>Right-click any file ending in <strong>.tmp</strong> and choose <strong>Properties</strong>. <strong>Read-only</strong> should not be ticked. The box for a whole folder often looks filled in, and that is normal.</li><li><strong>What to try:</strong> untick <strong>Read-only</strong> on the files. If you can't write to the folder at all, your Windows account needs permission for it.</li></ul>
+<h2 id="s-8-a-quick-order-to-try">8. A quick order to try</h2>
+<ul><li><strong>First:</strong> close EHM. In Task Manager, make sure no second <strong>ehm.exe</strong> is still running.</li><li><strong>Second:</strong> check the free space on C:.</li><li><strong>Third:</strong> with EHM closed, delete the files ending in <strong>.tmp</strong> in the <strong>Temporary</strong> folder. Leave the <strong>.cfg</strong> files, which hold EHM's settings. Loading a save puts its history files back. <span class="pill code">From the game's code</span>.</li><li><strong>Fourth:</strong> look for a blocked <strong>ehm.exe</strong> in your antivirus history.</li><li><strong>Fifth:</strong> load your last save from before the error. The entry the game was writing when the box appeared was probably not kept. <strong>Not known, our reading.</strong></li></ul>
+<h2 id="s-9-what-is-still-open">9. What is still open</h2>
+<ul><li>Which program holds or removes the file in a real case.</li><li>Whether a User Data Folder at the top of a drive ever leads to this box.</li><li>How often a full drive loses an entry without showing any box.</li></ul>
+<h2 id="s-what-this-page-doesn-t-cover">What this page doesn't cover</h2>
+<ul><li><strong>How any of this was found,</strong> beyond the labels.</li><li><strong>The rest of the text in the two error boxes.</strong></li></ul>
+<p class="foot">Version 1.0, 27 December 2026. Statements labelled "From the game&#x27;s code" were read from the game&#x27;s program logic for build 1669120 and may differ in other builds.</p>
+</main>
+</body>
+</html>
