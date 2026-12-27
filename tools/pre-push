@@ -23,6 +23,11 @@ while read -r lref lsha rref rsha; do
     else
       echo "pre-push: EHM text check not found; refusing"; fail=1
     fi
+    if [ -f "$KMT/private_names_check.py" ]; then          # no private folder's name on a public page
+      python3 -I "$KMT/private_names_check.py" --root "$tmp/files" "${list[@]}" || fail=1
+    else
+      echo "pre-push: private-name check not found; refusing"; fail=1
+    fi
     if [ -f "$KMT/secret_lib.py" ]; then
       python3 -I - "$KMT" "$tmp/files" "${list[@]}" <<'PY' || fail=1
 import sys, os
