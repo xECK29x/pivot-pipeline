@@ -1,6 +1,6 @@
 # How EHM's AI coaches choose and run tactics
 
-*Version 1.3, 19 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
+*Version 1.4, 28 December 2026. Tested on EHM 1.5.0 (build 1669120) with a custom online database. How a coach picks and runs a tactic is the same in every database; which leagues it applies to depends on the leagues you enable.*
 
 This page explains how Eastside Hockey Manager's computer-run coaches pick a tactic before a game, what they change during it, and what does and does not affect their choices. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.
 
@@ -16,7 +16,7 @@ Every statement carries one label.
 
 ## 1. The short version
 
-- **Only leagues played in full detail use the coach at all.** In leagues the game runs in the background, every game gets a random tactic. **From the game's code**, and **Tested**.
+- **Only games played in full detail use the coach at all.** In games the game runs in the background, every team gets a random tactic. **From the game's code**, and **Tested**.
 - **Before each game the head coach scores each of the game's 14 stock tactics** against his players, the opponent and his own style, and takes the best one whole. He does not mix and match line settings. **From the game's code.**
 - **His Tactical Knowledge decides how often he gets it right.** A coach rated 14 or more always reasons it out. Below that he sometimes picks at random: about one game in five at the bottom of the scale. **From the game's code**, and **Tested**.
 - **His Directness shapes almost every line setting of the tactic he prefers.** Physical play and free roles have no effect on his pick. **From the game's code.**
@@ -27,12 +27,13 @@ Every statement carries one label.
 
 ## 2. Full-detail leagues and background leagues
 
-When a save is set up, some leagues are played in full detail (the ones enabled) and the rest run in the background.
+When a save is set up, each league gets a detail level. Some are played in full detail, some only for certain rounds, and the rest run in the background.
 
 - **Full-detail leagues:** the game plays each match step by step. The AI coach picks a tactic by reasoning (section 3) and adjusts during the game (section 5). **From the game's code.**
 - **Background leagues:** the game produces the result without playing it out. The tactic is chosen at random, and nothing changes during the game. **From the game's code.**
+- **Exceptions:** in a league that is in full detail for certain rounds only, its other games run in the background. A game also runs in the background if either team can't fill its lines. **From the game's code.**
 - **What we saw:** over nine game days in one large world, about 9,000 clubs in background leagues had new tactics after each day's games. By the end they were spread evenly across all of the game's tactics, which is what a random pick produces. Clubs in the six full-detail leagues behaved quite differently (section 4). **Tested.**
-- **So a coach's tactical style matters only in leagues played in full detail.** In a background league his ratings play no part in the tactic his team uses.
+- **So a coach's tactical style matters only in games played in full detail.** In a background game his ratings play no part in the tactic his team uses.
 
 ## 3. What drives the pick
 
@@ -183,7 +184,7 @@ Everything above describes "the coach". Which staff member that is depends on wh
 
 - **AI coaches low in Tactical Knowledge are the least predictable,** since they sometimes pick at random. A coach rated 14 or more makes the same choice whenever the line-up and the opponent's strength are the same.
 - **In playoffs, AI lines play harder:** backchecking, hitting and tempo at least Hard, Hard and High, whatever tactic the coach picked.
-- **In background leagues, staff ratings play no part in the tactic,** because every game gets a random tactic.
+- **In background games, staff ratings play no part in the tactic,** because every game gets a random tactic.
 - **Late in games, an attack-minded, impatient AI coach pulls his goalie earliest,** and ambitious, determined coaches will pull down by two.
 - **A coach's Physical and Free Roles ratings do not affect the tactic an AI coach picks,** though they may still matter elsewhere.
 - **On a human club that lets staff coach, reputation decides who coaches the games,** so a well-known but tactically weak assistant can end up behind your bench.
@@ -197,6 +198,10 @@ Everything above describes "the coach". Which staff member that is depends on wh
 - How large the training effect is.
 - Who coaches the bench, watched in a running game.
 - Whether a manager on holiday hands his bench to the automatic set-up.
+
+## Changes in version 1.4 (28 December 2026)
+
+- **Clarified:** some leagues are played in full detail only for certain rounds, and a game runs in the background if either team can't fill its lines (section 2).
 
 ## Changes in version 1.3 (19 December 2026)
 
