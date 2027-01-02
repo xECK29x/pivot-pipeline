@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Eastside Hockey Manager ties a club's reputation to its league: the lowest and highest value each league allows, and what happens to a club outside that range.">
+<title>EHM Club Reputation Explained</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f2f5f7; --surface:#ffffff; --ink:#15222c; --muted:#55636e; --line:#d5dde3; --accent:#0a6a8f; --accent-soft:#e2f0f6;
+  --ok:#1f6b45; --ok-bg:#dff1e6; --code:#7a5200; --code-bg:#f8ebcc; --unk:#5a4a7d; --unk-bg:#e9e3f4;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif; --font-data:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --ink:#e4ebf0; --muted:#9aa9b4; --line:#2b3a45; --accent:#5cc0e6; --accent-soft:#16303c;
+  --ok:#7fd3a3; --ok-bg:#173326; --code:#ecc46a; --code-bg:#3a2e12; --unk:#c1b0ea; --unk-bg:#2a2340; color-scheme:dark }
+html{-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.page{max-width:54rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:1rem}
+.page>*{min-width:0;margin:0}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;text-wrap:balance}
+.lede{color:var(--muted);max-width:65ch}
+h2{font-family:var(--font-display);font-weight:600;font-size:1.45rem;line-height:1.25;text-wrap:balance;padding-top:1.6rem;border-top:1px solid var(--line);margin-top:1.2rem}
+h3{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-top:.6rem}
+p,li{max-width:68ch}
+ul,ol{padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
+.toc h2{border:0;padding:0;margin:0 0 .5rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--font-body);font-weight:600}
+.toc ol{columns:2;column-gap:2rem;display:block}.toc li{margin-bottom:.25rem;break-inside:avoid}
+@media (max-width:560px){.toc ol{columns:1}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .75rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;letter-spacing:.03em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.08rem .5rem;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.code{background:var(--code-bg);color:var(--code)}.pill.unk{background:var(--unk-bg);color:var(--unk)}
+.formula{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.8rem 1rem;font-family:var(--font-data);font-size:.92rem;max-width:none;overflow-wrap:anywhere}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:.6rem}
+.calc>*{margin:0;min-width:0}.calc h3{margin:0}
+.calc-note{color:var(--muted);font-size:.92rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+.presets button{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.calc-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;color:var(--muted);font-weight:500}
+.calc-grid input{font:inherit;font-family:var(--font-data);font-size:1rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.calc-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;max-width:none}
+.calc-k{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#c-out{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc-sub{color:var(--muted);font-size:.9rem}
+.chart-wrap{overflow-x:auto}#c-chart{width:100%;min-width:320px;height:auto;display:block}
+.foot{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+
+.quote{margin:0;border-left:3px solid var(--line);padding:.6rem 1rem;color:var(--muted);background:var(--surface);border-radius:0 6px 6px 0;max-width:68ch}
+.sheet input,.sheet select{font:inherit;font-size:.9rem;padding:.35rem .45rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:7rem;box-sizing:border-box}
+.sheet input[type=number]{font-family:var(--font-data)}
+.sheet td{vertical-align:middle}
+.sheet .num{font-family:var(--font-data);white-space:nowrap}
+.sheet button,.addrow{font:inherit;font-size:.85rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sheet button:hover,.addrow:hover{border-color:var(--accent)}
+.results{display:flex;flex-direction:column;gap:.4rem}
+.big{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.over{color:#b3261e}
+:root[data-theme="dark"] .over{color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .over{color:#ff8a80}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw{position:relative}
+.sheet select{min-width:10.5rem}
+.sheet th,.sheet td{padding:.45rem .35rem}
+.sheet input[type=text]{min-width:6.5rem}
+.sheet input[type=number]{min-width:6.5rem}
+
+</style>
+</head>
+<body>
+<main class="page">
+<h1>How club reputation works in EHM, and the range each league allows</h1>
+<p class="lede"><em>Version 1.0, 1 January 2027. Tested on EHM 1.5.0 (build 1669120) with saves from two databases: the Pivot database and a custom online database. The rule is the same in every database; the numbers depend on the reputation each league has in yours.</em></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s-how-to-read-this">How to read this</a></li><li><a href="#s-1-the-short-version">The short version</a></li><li><a href="#s-2-the-range-for-each-league-reputation">The range for each league reputation</a></li><li><a href="#s-3-what-happens-outside-the-range">What happens outside the range</a></li><li><a href="#s-4-what-moves-a-club">What moves a club</a></li><li><a href="#s-5-other-places-where-the-game-uses-the-same-yardstick">Other places where the game uses the same yardstick</a></li><li><a href="#s-6-players">Players</a></li><li><a href="#s-7-what-is-still-open">What is still open</a></li><li><a href="#s-what-this-page-doesn-t-cover">What this page doesn't cover</a></li></ol></nav>
+<p>This page answers a common database question: is there a maximum reputation for a club in a given league, for example the AHL? There is, and there is a minimum too. Both come from the league's own reputation. It is worked out from the game itself, not from official documentation, and the developer has not confirmed it.</p>
+<h2 id="s-how-to-read-this">How to read this</h2>
+<p>Every statement carries one label.</p>
+<div class="tw"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="pill ok">Tested</span></td><td>We checked it in saves the game had simulated.</td></tr><tr><td><span class="pill code">From the game's code</span></td><td>Read from the game's program logic. It has not been separately confirmed in game.</td></tr><tr><td><span class="pill unk">Not known</span></td><td>We could not settle it. Where we have a reading, it is given as our reading, not a fact.</td></tr></tbody></table></div>
+<h2 id="s-1-the-short-version">1. The short version</h2>
+<ul><li><strong>Every league has a centre: its reputation times 500.</strong> A league with reputation 17 has a centre of 8,500. <span class="pill code">From the game's code</span></li><li><strong>During a save, a club moves between 70 % and 110 % of that centre.</strong> In the NHL the lower end is 80 %. <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li><li><strong>For an AHL with reputation 17, that is 5,950 to 9,350.</strong> With reputation 14 it is 4,900 to 7,700. <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li><li><strong>A club set outside the range does not break anything. It gets stuck.</strong> Its reputation stays where it is, season after season. <span class="pill code">From the game's code</span>, and <span class="pill ok">Tested</span>.</li><li><strong>The absolute limits are 1 and 10,000.</strong> The game never takes a club above 10,000. <span class="pill code">From the game's code</span></li><li><strong>Players have no such range.</strong> We found no minimum or maximum for a player that comes from his league. <span class="pill unk">Not known</span> beyond that.</li></ul>
+<h2 id="s-2-the-range-for-each-league-reputation">2. The range for each league reputation</h2>
+<p>Centre = league reputation × 500. Lowest = 70 % of the centre, highest = 110 %. No club goes below 500 or above 10,000 when the game changes its reputation. <span class="pill code">From the game's code</span></p>
+<div class="tw"><table><thead><tr><th>League reputation</th><th>Lowest</th><th>Centre</th><th>Highest</th></tr></thead><tbody><tr><td>20 (NHL)</td><td>8,000</td><td>10,000</td><td>10,000</td></tr><tr><td>20 (any other league)</td><td>7,000</td><td>10,000</td><td>10,000</td></tr><tr><td>19</td><td>6,650</td><td>9,500</td><td>10,000</td></tr><tr><td>18</td><td>6,300</td><td>9,000</td><td>9,900</td></tr><tr><td>17</td><td>5,950</td><td>8,500</td><td>9,350</td></tr><tr><td>16</td><td>5,600</td><td>8,000</td><td>8,800</td></tr><tr><td>15</td><td>5,250</td><td>7,500</td><td>8,250</td></tr><tr><td>14</td><td>4,900</td><td>7,000</td><td>7,700</td></tr><tr><td>13</td><td>4,550</td><td>6,500</td><td>7,150</td></tr><tr><td>12</td><td>4,200</td><td>6,000</td><td>6,600</td></tr><tr><td>11</td><td>3,850</td><td>5,500</td><td>6,050</td></tr><tr><td>10</td><td>3,500</td><td>5,000</td><td>5,500</td></tr><tr><td>9</td><td>3,150</td><td>4,500</td><td>4,950</td></tr><tr><td>8</td><td>2,800</td><td>4,000</td><td>4,400</td></tr><tr><td>7</td><td>2,450</td><td>3,500</td><td>3,850</td></tr><tr><td>6</td><td>2,100</td><td>3,000</td><td>3,300</td></tr><tr><td>5</td><td>1,750</td><td>2,500</td><td>2,750</td></tr></tbody></table></div>
+<ul><li><strong>Only the league's reputation counts.</strong> The division level and the professional status are not part of this rule. <span class="pill code">From the game's code</span></li><li><strong>The NHL is recognised by its database ID,</strong> not by its name or reputation. <span class="pill code">From the game's code</span></li></ul>
+<h2 id="s-3-what-happens-outside-the-range">3. What happens outside the range</h2>
+<p>The range is not checked when a database loads. It is applied each time the game tries to change a club's reputation. <span class="pill code">From the game's code</span></p>
+<ul><li><strong>Below the range:</strong> a gain counts only if that one change lifts the club to the lowest value or higher. Otherwise nothing changes. Losses don't count either.</li><li><strong>Above the range:</strong> a loss counts only if that one change brings the club back to the highest value or lower. Otherwise nothing changes. Gains don't count either.</li></ul>
+<p><strong>What we saw</strong> in one world, compared season by season from 2025 to 2033, with about 10,500 clubs in leagues. <span class="pill ok">Tested</span></p>
+<ul><li><strong>Inside the range,</strong> no club ever left it. The AHL there has reputation 14. In all nine seasons its lowest club stood at exactly 4,900, and in seven of them its highest stood at exactly 7,700.</li><li><strong>Below the range,</strong> clubs kept the same reputation in 61,442 of 61,456 season-to-season comparisons. In the other 14, the club went up in one step; all were junior or youth clubs. None went down.</li><li><strong>Above the range,</strong> nothing moved in any of 1,784 comparisons.</li></ul>
+<p><strong>What we saw</strong> in a second world, from the Pivot database, where the AHL has reputation 17. We compared a starting save with one simulated to 2036. <span class="pill ok">Tested</span></p>
+<ul><li>All 11 AHL clubs that started between 5,950 and 9,350 had moved, and all were still inside the range.</li><li>All 20 AHL clubs that started below 5,950 still had exactly the reputation they started with.</li><li>It is possible to get out: in the same world two Swedish and two German top-league clubs that started below their range had climbed into it.</li></ul>
+<h2 id="s-4-what-moves-a-club">4. What moves a club</h2>
+<p><span class="pill code">From the game's code</span></p>
+<ul><li><strong>Season results</strong> move it up or down.</li><li><strong>Promotion</strong> adds 300. <strong>Relegation</strong> takes away 500.</li><li><strong>Winning a cup</strong> moves a club that is below its league's centre up towards it, by at most 750, and never past it.</li></ul>
+<p>Whatever the cause, the result is held to the range in section 2.</p>
+<h2 id="s-5-other-places-where-the-game-uses-the-same-yardstick">5. Other places where the game uses the same yardstick</h2>
+<ul><li><strong>Clubs with no reputation.</strong> When a club in a league has a reputation of 0 or 1 in the database, the game fills in the league's reputation × 450, a little below the centre. With league reputation 17 that is 7,650. <span class="pill code">From the game's code</span></li><li><strong>The league's big clubs.</strong> In several places the game checks whether a club stands above 90 % of the centre (75 % in the NHL). <span class="pill code">From the game's code</span> <strong>Not known, our reading:</strong> this is how it tells a league's big clubs from the rest.</li><li><strong>What a club expects of its players.</strong> An AI club measures players against a benchmark built mostly from the club's own reputation. The higher the club's reputation, the higher the bar. <span class="pill code">From the game's code</span></li></ul>
+<h2 id="s-6-players">6. Players</h2>
+<ul><li><strong>Absolute limits:</strong> 1 to 10,000, the same as for clubs. <span class="pill code">From the game's code</span></li><li><strong>No range by league:</strong> we found no rule that ties a player's reputation to his league the way a club's is tied. <span class="pill unk">Not known</span> whether one exists somewhere we have not looked.</li><li><strong>Players are compared with their club instead.</strong> The game checks whether a player has outgrown his club. That starts when his reputation is about 6 % above the club's for the least loyal player, and about 25 % above for the most loyal. <span class="pill code">From the game's code</span></li></ul>
+<h2 id="s-7-what-is-still-open">7. What is still open</h2>
+<ul><li><strong>Nation reputation:</strong> in one special case the game also compares a club with its nation's reputation and can lower it. We did not work out when that applies. <span class="pill unk">Not known</span></li><li><strong>Other clubs:</strong> clubs without a league, and some clubs the game creates itself, are handled differently. We did not study them. <span class="pill unk">Not known</span></li><li><strong>The league itself:</strong> we did not settle whether a league's own reputation can change during a save. If it does, the range moves with it. <span class="pill unk">Not known</span></li></ul>
+<h2 id="s-what-this-page-doesn-t-cover">What this page doesn't cover</h2>
+<ul><li><strong>How the rule was found,</strong> beyond the labels.</li><li><strong>What a club or league should be set to.</strong> The page says what the game does with the numbers.</li><li><strong>Everything else club reputation feeds into,</strong> such as budgets and wages.</li></ul>
+<p class="foot">Version 1.0, 1 January 2027. Statements labelled "From the game's code" were read from the game's program logic for build 1669120 and may differ in other builds.</p>
+</main>
+</body>
+</html>
